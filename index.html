@@ -1,0 +1,5310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F4EE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cestita" />
+  <title>Cestita · Control de Compra Mensual</title>
+  <!-- Cute Cestita App Icon (works directly on GitHub Pages & mobile home screen) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23ECFDF5'/%3E%3Cellipse cx='42' cy='32' rx='12' ry='15' transform='rotate(-15 42 32)' fill='%2316B981'/%3E%3Cellipse cx='86' cy='32' rx='12' ry='15' transform='rotate(15 86 32)' fill='%2316B981'/%3E%3Crect x='24' y='30' width='80' height='76' rx='38' fill='%2320C98D'/%3E%3Cellipse cx='64' cy='84' rx='26' ry='18' fill='%23F0FDF9'/%3E%3Ccircle cx='49' cy='62' r='6.5' fill='%2311221B'/%3E%3Ccircle cx='51.2' cy='59.8' r='2.3' fill='%23FFFFFF'/%3E%3Ccircle cx='79' cy='62' r='6.5' fill='%2311221B'/%3E%3Ccircle cx='81.2' cy='59.8' r='2.3' fill='%23FFFFFF'/%3E%3Cellipse cx='38' cy='70' rx='6' ry='3.5' fill='%23FF8FA3' opacity='.65'/%3E%3Cellipse cx='90' cy='70' rx='6' ry='3.5' fill='%23FF8FA3' opacity='.65'/%3E%3Cpath d='M57 70 Q64 77 71 70' stroke='%2311221B' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F6F4EE;
+      --bg-canvas-accent: #EFECE3;
+      --surface: #FFFFFF;
+      --surface-subtle: #FAF9F5;
+      --surface-muted: #F2F0E8;
+
+      --ink-primary: #14221C;
+      --ink-secondary: #53635C;
+      --ink-tertiary: #7E8E87;
+      --ink-inverse: #FFFFFF;
+
+      --border-hairline: rgba(20, 34, 28, 0.08);
+      --border-strong: rgba(20, 34, 28, 0.14);
+
+      --emerald-50: #ECFDF5;
+      --emerald-100: #D1FAE5;
+      --emerald-200: #A7F3D0;
+      --emerald-400: #34D399;
+      --emerald-500: #10B981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065F46;
+
+      --status-green: #059669;
+      --status-green-bg: #ECFDF5;
+      --status-green-border: #A7F3D0;
+
+      --status-yellow: #CA8A04;
+      --status-yellow-bar: #EAB308;
+      --status-yellow-bg: #FEFCE8;
+      --status-yellow-border: #FDE047;
+
+      --status-orange: #EA580C;
+      --status-orange-bar: #F97316;
+      --status-orange-bg: #FFF7ED;
+      --status-orange-border: #FDBA74;
+
+      --status-red: #DC2626;
+      --status-red-bar: #EF4444;
+      --status-red-bg: #FEF2F2;
+      --status-red-border: #FECACA;
+
+      --shadow-xs: 0 1px 2px rgba(20, 34, 28, 0.04);
+      --shadow-sm: 0 2px 10px rgba(20, 34, 28, 0.045), 0 1px 2px rgba(20, 34, 28, 0.03);
+      --shadow-md: 0 12px 30px -6px rgba(20, 34, 28, 0.075), 0 2px 6px rgba(20, 34, 28, 0.035);
+      --shadow-lg: 0 24px 52px -12px rgba(20, 34, 28, 0.13), 0 4px 12px rgba(20, 34, 28, 0.05);
+      --shadow-emerald: 0 10px 26px -6px rgba(5, 150, 105, 0.4);
+
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --radius-full: 9999px;
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -5%, rgba(16, 185, 129, 0.095), transparent 60%),
+        radial-gradient(ellipse 70% 45% at 88% 8%, rgba(251, 191, 36, 0.075), transparent 55%),
+        radial-gradient(ellipse 65% 40% at 50% 100%, rgba(16, 185, 129, 0.05), transparent 60%);
+      color: var(--ink-primary);
+      min-height: 100dvh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* ==========================================================================
+       2. APP SHELL, SCREEN TRANSITIONS & FX LAYER
+       ========================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px 16px 42px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 24px 24px 52px;
+      }
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      flex: 1;
+      opacity: 0;
+      transform: translateY(14px) scale(0.99);
+      transition: opacity 0.46s var(--ease-out-expo), transform 0.52s var(--ease-out-expo);
+    }
+
+    .screen.is-active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Celebratory Confetti Overlay Canvas */
+    .fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    /* Live 3D Mascot Canvas Container */
+    .mascot-3d-host {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .mascot-3d-host canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      pointer-events: none;
+    }
+
+    /* Graceful 3D-shaded fallback if offline / WebGL disabled */
+    .mascot-fallback-svg {
+      width: 92%;
+      height: 92%;
+      display: block;
+      animation: fallback-float 3.2s ease-in-out infinite;
+    }
+
+    @keyframes fallback-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* ==========================================================================
+       3. WELCOME SCREEN (MOMENTARY 3D GREETING + BUDGET & CHEQUE AHORRO)
+       ========================================================================== */
+    .welcome-screen {
+      justify-content: center;
+      align-items: center;
+      padding: 4px 0 14px;
+    }
+
+    .welcome-container {
+      width: 100%;
+      max-width: 472px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .welcome-brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-xs);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--emerald-700);
+      animation: fade-down-in 0.55s var(--ease-out-expo) both;
+    }
+
+    .welcome-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-500);
+      box-shadow: 0 0 0 3px var(--emerald-100);
+      animation: pulse-dot 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); }
+      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.08); }
+    }
+
+    /* Momentary Spotlight Greeting -> Smoothly Settles Into Compact 3D Companion */
+    .welcome-mascot-stage {
+      width: 236px;
+      height: 214px;
+      border-radius: 50%;
+      position: relative;
+      transition: width 0.72s var(--ease-out-expo), height 0.72s var(--ease-out-expo), margin 0.72s var(--ease-out-expo), transform 0.72s var(--ease-out-expo);
+      cursor: pointer;
+    }
+
+    .welcome-mascot-stage::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(32, 201, 141, 0.22) 0%, rgba(32, 201, 141, 0.06) 52%, transparent 74%);
+      pointer-events: none;
+      animation: halo-breathe 3.4s ease-in-out infinite;
+    }
+
+    /* After the momentary opening wave, Cestita settles gracefully so the form shines */
+    .welcome-screen.is-settled .welcome-mascot-stage {
+      width: 142px;
+      height: 128px;
+    }
+
+    @keyframes halo-breathe {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.07); opacity: 0.65; }
+    }
+
+    .welcome-bubble {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 15px 22px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      max-width: 420px;
+      transition: transform 0.45s var(--ease-out-expo), box-shadow 0.3s ease;
+      animation: bubble-pop 0.58s var(--ease-spring) 0.16s both;
+    }
+
+    .welcome-bubble::before {
+      content: '';
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border-hairline);
+      border-left: 1px solid var(--border-hairline);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .welcome-bubble-text {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink-primary);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .welcome-bubble-text.is-swapping {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    /* Welcome Card — unfolds smoothly right after the centered momentary greeting */
+    .welcome-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid transparent;
+      border-radius: var(--radius-xl);
+      padding: 0 22px;
+      max-height: 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      pointer-events: none;
+      transition:
+        max-height 0.72s var(--ease-out-expo),
+        padding 0.65s var(--ease-out-expo),
+        opacity 0.56s var(--ease-out-expo),
+        transform 0.68s var(--ease-out-expo),
+        border-color 0.4s ease;
+    }
+
+    .welcome-screen.is-settled .welcome-card {
+      max-height: 600px;
+      padding: 20px 22px 20px;
+      border-color: var(--border-hairline);
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .welcome-field-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .welcome-field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+    }
+
+    .welcome-field-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+    }
+
+    .budget-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 5px 16px;
+      transition: border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .budget-input-wrap:focus-within {
+      background: var(--surface);
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+    }
+
+    .budget-input-wrap.is-error {
+      border-color: var(--status-red);
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+    }
+
+    .budget-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      padding: 7px 0;
+      outline: none;
+      letter-spacing: -0.02em;
+    }
+
+    .budget-input.is-secondary-size {
+      font-size: 1.38rem;
+      padding: 6px 0;
+    }
+
+    .budget-input::placeholder {
+      color: #B4C0BA;
+      font-weight: 600;
+    }
+
+    .budget-currency {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--emerald-600);
+      margin-left: 10px;
+      user-select: none;
+    }
+
+    .budget-currency.is-secondary-size {
+      font-size: 1.25rem;
+      color: var(--ink-secondary);
+    }
+
+    .cheque-helper {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      margin-top: 6px;
+    }
+
+    /* Combined total preview pill (only visible when Cheque Ahorro > 0) */
+    .welcome-total-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-50);
+      border: 1px solid transparent;
+      transition: max-height 0.35s var(--ease-out-expo), opacity 0.28s ease, padding 0.35s var(--ease-out-expo), border-color 0.28s ease;
+    }
+
+    .welcome-total-preview.is-visible {
+      max-height: 60px;
+      opacity: 1;
+      padding: 11px 15px;
+      border-color: var(--emerald-200);
+    }
+
+    .welcome-total-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+    }
+
+    .welcome-total-value {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--emerald-700);
+    }
+
+    .field-error {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--status-red);
+      margin-top: 6px;
+      display: none;
+    }
+
+    .field-error.is-shown {
+      display: block;
+      animation: shake-soft 0.32s ease;
+    }
+
+    /* Primary Button with Premium Sheen Sweep */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #16C687 0%, #059669 100%);
+      color: var(--ink-inverse);
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-emerald);
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.22s ease, filter 0.2s ease;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.26) 48%, transparent 76%);
+      transform: translateX(-130%);
+      transition: transform 0.65s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .btn-primary:hover:not(:disabled)::after {
+      transform: translateX(130%);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 30px -6px rgba(5, 150, 105, 0.45);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.975);
+      box-shadow: 0 5px 14px -2px rgba(5, 150, 105, 0.35);
+    }
+
+    .btn-primary.is-success-flash {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      transform: scale(0.985);
+    }
+
+    /* ==========================================================================
+       4. MAIN DASHBOARD (3D COMPACT HEADER + STAGGERED ENTRANCE)
+       ========================================================================== */
+    .dashboard-screen {
+      gap: 16px;
+    }
+
+    .dashboard-screen.is-visible .stagger-1 { animation: card-rise 0.5s var(--ease-out-expo) 0.02s both; }
+    .dashboard-screen.is-visible .stagger-2 { animation: card-rise 0.54s var(--ease-out-expo) 0.08s both; }
+    .dashboard-screen.is-visible .stagger-3 { animation: card-rise 0.56s var(--ease-out-expo) 0.14s both; }
+    .dashboard-screen.is-visible .stagger-4 { animation: card-rise 0.58s var(--ease-out-expo) 0.18s both; }
+
+    @keyframes card-rise {
+      0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fade-down-in {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bubble-pop {
+      0% { opacity: 0; transform: translateY(12px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes shake-soft {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      65% { transform: translateX(4px); }
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 8px 12px 8px 10px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      z-index: 30;
+    }
+
+    .top-mascot-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mini-mascot-box {
+      width: 78px;
+      height: 70px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 56%, rgba(32, 201, 141, 0.14), transparent 72%);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .mini-mascot-box:active {
+      transform: scale(0.94);
+    }
+
+    @media (min-width: 640px) {
+      .mini-mascot-box {
+        width: 86px;
+        height: 76px;
+      }
+    }
+
+    .mascot-speech-wrap {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mascot-app-name {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-700);
+    }
+
+    .mascot-speech-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px 14px 14px 5px;
+      padding: 7px 12px;
+      max-width: 100%;
+      width: fit-content;
+      transition: background-color 0.28s ease, border-color 0.28s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .mascot-speech-pill.is-popping {
+      animation: speech-pop 0.34s var(--ease-spring);
+    }
+
+    @keyframes speech-pop {
+      0% { transform: scale(0.96); }
+      55% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+
+    .mascot-speech-pill.is-warning {
+      background: var(--status-orange-bg);
+      border-color: var(--status-orange-border);
+    }
+
+    .mascot-speech-pill.is-danger {
+      background: var(--status-red-bg);
+      border-color: var(--status-red-border);
+    }
+
+    .mascot-speech-pill.is-positive {
+      background: var(--emerald-50);
+      border-color: var(--emerald-200);
+    }
+
+    .mascot-speech-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.3;
+      transition: opacity 0.16s ease, transform 0.2s var(--ease-out-expo);
+    }
+
+    .mascot-speech-text.is-updating {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+
+    /* Consolidated Options Menu */
+    .options-wrapper {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .options-trigger {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s var(--ease-spring);
+    }
+
+    .options-trigger:hover {
+      background: var(--surface-muted);
+      color: var(--ink-primary);
+    }
+
+    .options-trigger:active {
+      transform: scale(0.93);
+    }
+
+    .options-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 268px;
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-8px) scale(0.95);
+      transform-origin: top right;
+      transition: opacity 0.18s var(--ease-out-expo), transform 0.22s var(--ease-spring), visibility 0.18s;
+      z-index: 60;
+    }
+
+    .options-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-align: left;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .menu-item:hover:not(:disabled) {
+      background: var(--surface-muted);
+    }
+
+    .menu-item:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .menu-item-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--ink-secondary);
+    }
+
+    .menu-item-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .menu-item-sub {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .menu-item.is-emerald { color: var(--emerald-700); }
+    .menu-item.is-emerald .menu-item-icon { color: var(--emerald-600); }
+    .menu-item.is-emerald:hover:not(:disabled) { background: var(--emerald-50); }
+
+    .menu-item.is-danger { color: var(--status-red); }
+    .menu-item.is-danger .menu-item-icon { color: var(--status-red); }
+    .menu-item.is-danger:hover:not(:disabled) { background: var(--status-red-bg); }
+
+    .menu-divider {
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 6px 8px;
+    }
+
+    /* Responsive Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 820px) {
+      .dashboard-grid {
+        grid-template-columns: minmax(360px, 430px) 1fr;
+        gap: 20px;
+      }
+    }
+
+    .dashboard-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 22px 24px;
+      }
+    }
+
+    /* ==========================================================================
+       5. HERO ECONOMIC SUMMARY & SHIMMERING PROGRESS BAR
+       ========================================================================== */
+    .summary-card {
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .summary-card.is-pulse-positive {
+      animation: card-glow-green 0.65s ease-out;
+    }
+
+    .summary-card.is-pulse-negative {
+      animation: card-glow-red 0.65s ease-out;
+    }
+
+    @keyframes card-glow-green {
+      0% { box-shadow: var(--shadow-md), 0 0 0 0 rgba(16, 185, 129, 0.28); }
+      50% { box-shadow: var(--shadow-md), 0 0 0 6px rgba(16, 185, 129, 0.14); }
+      100% { box-shadow: var(--shadow-md), 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes card-glow-red {
+      0% { box-shadow: var(--shadow-md), 0 0 0 0 rgba(220, 38, 38, 0.25); }
+      50% { box-shadow: var(--shadow-md), 0 0 0 6px rgba(220, 38, 38, 0.12); }
+      100% { box-shadow: var(--shadow-md), 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .summary-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--status-green);
+      transition: background-color 0.4s ease;
+    }
+
+    .summary-card[data-state="yellow"]::after { background: var(--status-yellow-bar); }
+    .summary-card[data-state="orange"]::after { background: var(--status-orange-bar); }
+    .summary-card[data-state="red"]::after { background: var(--status-red-bar); }
+
+    .hero-balance-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .hero-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--status-green-bg);
+      color: var(--status-green);
+      border: 1px solid var(--status-green-border);
+      transition: all 0.35s ease;
+    }
+
+    .status-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .summary-card[data-state="yellow"] .status-badge {
+      background: var(--status-yellow-bg);
+      color: var(--status-yellow);
+      border-color: var(--status-yellow-border);
+    }
+
+    .summary-card[data-state="orange"] .status-badge {
+      background: var(--status-orange-bg);
+      color: var(--status-orange);
+      border-color: var(--status-orange-border);
+    }
+
+    .summary-card[data-state="red"] .status-badge {
+      background: var(--status-red-bg);
+      color: var(--status-red);
+      border-color: var(--status-red-border);
+    }
+
+    .hero-amount-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .hero-amount {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 8vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--emerald-600);
+      transition: color 0.35s ease, transform 0.25s var(--ease-spring);
+      transform-origin: left center;
+    }
+
+    .hero-amount.is-bumping {
+      animation: amount-bump 0.38s var(--ease-spring);
+    }
+
+    @keyframes amount-bump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.045); }
+      100% { transform: scale(1); }
+    }
+
+    .summary-card[data-state="yellow"] .hero-amount { color: #B45309; }
+    .summary-card[data-state="orange"] .hero-amount { color: var(--status-orange); }
+    .summary-card[data-state="red"] .hero-amount { color: var(--status-red); }
+
+    .delta-pill {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+
+    .delta-pill.is-deduct {
+      background: var(--status-red-bg);
+      color: var(--status-red);
+      animation: delta-float 1.35s var(--ease-out-expo) forwards;
+    }
+
+    .delta-pill.is-refund {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      animation: delta-float 1.35s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes delta-float {
+      0% { opacity: 0; transform: translateY(10px) scale(0.86); }
+      18% { opacity: 1; transform: translateY(0) scale(1.04); }
+      32% { transform: translateY(-1px) scale(1); }
+      78% { opacity: 1; transform: translateY(-3px) scale(1); }
+      100% { opacity: 0; transform: translateY(-13px) scale(0.94); }
+    }
+
+    .secondary-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      color: var(--ink-tertiary);
+    }
+
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+    }
+
+    /* Progress Bar with Smooth Shimmer Sweep */
+    .progress-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+
+    .progress-caption {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .progress-percent {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--emerald-700);
+      transition: color 0.35s ease;
+    }
+
+    .summary-card[data-state="yellow"] .progress-percent { color: var(--status-yellow); }
+    .summary-card[data-state="orange"] .progress-percent { color: var(--status-orange); }
+    .summary-card[data-state="red"] .progress-percent { color: var(--status-red); }
+
+    .progress-track {
+      position: relative;
+      height: 14px;
+      width: 100%;
+      background: var(--surface-muted);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(20, 34, 28, 0.08);
+    }
+
+    .progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, #16C687, #059669);
+      transition: width 0.62s var(--ease-out-expo), background 0.4s ease;
+      overflow: hidden;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+      transform: translateX(-100%);
+    }
+
+    .progress-fill.is-shimmering::after {
+      animation: bar-shimmer 0.85s var(--ease-out-expo);
+    }
+
+    @keyframes bar-shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(160%); }
+    }
+
+    .summary-card[data-state="yellow"] .progress-fill {
+      background: linear-gradient(90deg, #FACC15, #CA8A04);
+    }
+
+    .summary-card[data-state="orange"] .progress-fill {
+      background: linear-gradient(90deg, #FB923C, #EA580C);
+    }
+
+    .summary-card[data-state="red"] .progress-fill {
+      background: linear-gradient(90deg, #F87171, #DC2626);
+    }
+
+    .progress-overflow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 0%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #DC2626,
+        #DC2626 6px,
+        #B91C1C 6px,
+        #B91C1C 12px
+      );
+      opacity: 0;
+      transition: width 0.62s var(--ease-out-expo), opacity 0.3s ease;
+    }
+
+    .progress-limit-notch {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      width: 3px;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(20, 34, 28, 0.2);
+      left: 100%;
+      opacity: 0;
+      transition: left 0.62s var(--ease-out-expo), opacity 0.3s ease;
+      z-index: 2;
+    }
+
+    .summary-card[data-state="red"] .progress-overflow,
+    .summary-card[data-state="red"] .progress-limit-notch {
+      opacity: 1;
+    }
+
+    .overbudget-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--status-red-bg);
+      border: 1px solid var(--status-red-border);
+      color: #991B1B;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .overbudget-banner.is-shown {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: fade-slide-in 0.35s var(--ease-out-expo);
+    }
+
+    .overbudget-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--status-red);
+    }
+
+    /* ==========================================================================
+       6. PRODUCT CALCULATOR CARD («AÑADIR PRODUCTO»)
+       ========================================================================== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .calc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .form-hint {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+    }
+
+    .input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .input-shell:focus-within {
+      background: var(--surface);
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 3.5px rgba(16, 185, 129, 0.14);
+    }
+
+    .input-shell.is-error {
+      border-color: var(--status-red);
+      box-shadow: 0 0 0 3.5px rgba(220, 38, 38, 0.12);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      outline: none;
+    }
+
+    .field-input::placeholder {
+      color: #9EACA6;
+      font-weight: 500;
+    }
+
+    .input-suffix {
+      padding-right: 14px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      user-select: none;
+    }
+
+    .calc-numeric-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+    }
+
+    .calc-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      min-height: 48px;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .calc-preview.is-ready {
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+    }
+
+    .calc-preview.is-invalid {
+      background: var(--status-red-bg);
+      border: 1px solid var(--status-red-border);
+    }
+
+    .calc-preview-formula {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .calc-preview.is-ready .calc-preview-formula { color: var(--emerald-800); }
+    .calc-preview.is-invalid .calc-preview-formula { color: var(--status-red); }
+
+    .calc-preview-total {
+      font-family: var(--font-display);
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--emerald-700);
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .calc-preview-total.is-ticking {
+      animation: preview-tick 0.24s var(--ease-spring);
+    }
+
+    @keyframes preview-tick {
+      0% { transform: scale(0.9); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* ==========================================================================
+       7. PRODUCT HISTORY CARD («MI COMPRA»)
+       ========================================================================== */
+    .history-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+    }
+
+    .history-count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      background: var(--surface-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .history-count-pill.is-bumping {
+      animation: preview-tick 0.28s var(--ease-spring);
+    }
+
+    .history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 820px) {
+      .history-list {
+        max-height: 620px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      .history-list::-webkit-scrollbar { width: 6px; }
+      .history-list::-webkit-scrollbar-thumb {
+        background: rgba(20, 34, 28, 0.14);
+        border-radius: 99px;
+      }
+    }
+
+    .history-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 20px;
+      gap: 10px;
+      color: var(--ink-tertiary);
+    }
+
+    .history-empty-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--emerald-600);
+      margin-bottom: 4px;
+    }
+
+    .history-empty-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .history-empty-desc {
+      font-size: 0.84rem;
+      max-width: 265px;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      transition: transform 0.22s var(--ease-out-expo), opacity 0.24s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-item:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-xs);
+      transform: translateY(-1px);
+    }
+
+    .product-item.is-entering {
+      animation: item-enter 0.48s var(--ease-spring) both;
+    }
+
+    .product-item.is-removing {
+      animation: item-exit 0.36s var(--ease-out-expo) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes item-enter {
+      0% {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.95);
+        background: var(--emerald-50);
+        border-color: var(--emerald-200);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(1px) scale(1.01);
+        background: var(--emerald-50);
+        border-color: var(--emerald-200);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        background: var(--surface-subtle);
+        border-color: var(--border-hairline);
+      }
+    }
+
+    @keyframes item-exit {
+      0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        max-height: 92px;
+      }
+      40% {
+        opacity: 0;
+        transform: translateX(26px) scale(0.95);
+        max-height: 92px;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(32px) scale(0.94);
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-top: -10px;
+        border-width: 0;
+      }
+    }
+
+    .product-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .product-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-name.is-unnamed {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .product-breakdown {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+    }
+
+    .product-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .product-total {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .btn-delete-item {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-tertiary);
+      background: transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s var(--ease-spring);
+    }
+
+    .btn-delete-item:hover {
+      background: var(--status-red-bg);
+      color: var(--status-red);
+      transform: scale(1.06);
+    }
+
+    .btn-delete-item:active {
+      transform: scale(0.88);
+    }
+
+    /* ==========================================================================
+       8. COMPLETION SUMMARY SCREEN (3D CELEBRATION + CONFETTI)
+       ========================================================================== */
+    .summary-screen {
+      justify-content: center;
+      align-items: center;
+      padding: 6px 0 18px;
+    }
+
+    .completion-container {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .completion-mascot-stage {
+      width: 184px;
+      height: 166px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .completion-mascot-stage::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0) 70%);
+      pointer-events: none;
+    }
+
+    .completion-mascot-stage.is-over::before {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.16) 0%, rgba(239, 68, 68, 0) 70%);
+    }
+
+    .completion-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 420px;
+    }
+
+    .completion-title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .completion-subtitle {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .completion-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .completion-hero {
+      text-align: center;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+    }
+
+    .completion-hero.is-over {
+      background: var(--status-red-bg);
+      border-color: var(--status-red-border);
+    }
+
+    .completion-hero-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-700);
+      margin-bottom: 4px;
+    }
+
+    .completion-hero.is-over .completion-hero-label { color: var(--status-red); }
+
+    .completion-hero-value {
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--emerald-700);
+    }
+
+    .completion-hero.is-over .completion-hero-value { color: var(--status-red); }
+
+    .completion-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-tile {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .stat-tile.is-full {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-tile-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-tertiary);
+    }
+
+    .stat-tile-value {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .completion-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface);
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       9. MODALS, TOAST & MICRO-PARTICLES
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 26, 22, 0.48);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.16s ease, visibility 0.16s ease;
+      z-index: 100;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      isolation: isolate;
+      border: 1px solid var(--border-hairline);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(12px) scale(0.96);
+      transition: transform 0.24s var(--ease-spring);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .modal-body {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-modal-cancel {
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      color: var(--ink-primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-modal-cancel:hover { background: #E6E3D9; }
+
+    .btn-modal-confirm {
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-600);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: filter 0.16s ease, transform 0.15s ease;
+    }
+
+    .btn-modal-confirm:hover { filter: brightness(1.06); }
+    .btn-modal-confirm.is-danger { background: var(--status-red); }
+
+    /* Top-Anchored Confirmation Toast */
+    .toast-region {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.28s var(--ease-spring);
+      width: max-content;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast-region.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      background: #162620;
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(16, 26, 22, 0.24);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      flex-shrink: 0;
+    }
+
+    .toast-pill.is-warning .toast-dot { background: #FBBF24; }
+    .toast-pill.is-danger .toast-dot { background: #F87171; }
+
+    @keyframes fade-slide-in {
+      0% { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       10. ACCESSIBILITY & REDUCED MOTION
+       ========================================================================== */
+    :focus-visible {
+      outline: 2.5px solid var(--emerald-600);
+      outline-offset: 2px;
+    }
+
+    input.budget-input:focus-visible,
+    input.field-input:focus-visible {
+      outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lightweight Particle / Confetti Overlay -->
+  <canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell" id="app">
+
+    <!-- ====================================================================
+         SCREEN 1: WELCOME (MOMENTARY 3D GREETING + PRESUPUESTO & CHEQUE AHORRO)
+         ==================================================================== -->
+    <main id="screen-welcome" class="screen welcome-screen" aria-label="Configuración del presupuesto mensual">
+      <div class="welcome-container">
+        <div class="welcome-brand-tag">
+          <span class="welcome-brand-dot" aria-hidden="true"></span>
+          <span>Cestita · Compra mensual</span>
+        </div>
+
+        <div class="welcome-mascot-stage mascot-3d-host" id="welcome-mascot-slot" title="Cestita" aria-hidden="true"></div>
+
+        <div class="welcome-bubble" role="status" aria-live="polite">
+          <p class="welcome-bubble-text" id="welcome-speech">
+            ¡Hola! Soy Cestita 👋
+          </p>
+        </div>
+
+        <form class="welcome-card" id="welcome-form" novalidate>
+          <div>
+            <div class="welcome-field-header">
+              <label class="welcome-field-label" for="welcome-budget-input">
+                Presupuesto mensual
+              </label>
+            </div>
+            <div class="budget-input-wrap" id="welcome-budget-wrap">
+              <input
+                type="text"
+                id="welcome-budget-input"
+                class="budget-input tabular"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="300,00"
+                aria-describedby="welcome-budget-error"
+              />
+              <span class="budget-currency" aria-hidden="true">€</span>
+            </div>
+            <p class="field-error" id="welcome-budget-error" role="alert"></p>
+          </div>
+
+          <div>
+            <div class="welcome-field-header">
+              <label class="welcome-field-label" for="welcome-cheque-input">
+                Cheque Ahorro
+              </label>
+              <span class="welcome-field-tag">Opcional</span>
+            </div>
+            <div class="budget-input-wrap" id="welcome-cheque-wrap">
+              <input
+                type="text"
+                id="welcome-cheque-input"
+                class="budget-input is-secondary-size tabular"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="0,00"
+                aria-describedby="welcome-cheque-error"
+              />
+              <span class="budget-currency is-secondary-size" aria-hidden="true">€</span>
+            </div>
+            <p class="cheque-helper">Si añades un importe, se sumará directamente a tu presupuesto.</p>
+            <p class="field-error" id="welcome-cheque-error" role="alert"></p>
+          </div>
+
+          <!-- Unified Preview Pill (only appears if Cheque Ahorro > 0) -->
+          <div class="welcome-total-preview" id="welcome-total-preview" aria-live="polite">
+            <span class="welcome-total-label">Presupuesto total unido</span>
+            <span class="welcome-total-value tabular" id="welcome-total-value">0,00 €</span>
+          </div>
+
+          <button type="submit" class="btn-primary" id="welcome-start-btn">
+            <span>Comenzar compra</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         SCREEN 2: MAIN DASHBOARD (ACTIVE SHOPPING WITH LIVE 3D CESTITA)
+         ==================================================================== -->
+    <div id="screen-dashboard" class="screen dashboard-screen" aria-label="Panel principal de compra">
+      <header class="top-bar stagger-1">
+        <div class="top-mascot-cluster">
+          <div class="mini-mascot-box mascot-3d-host" id="header-mascot-slot" title="Cestita, tu asistente de compra" aria-hidden="true"></div>
+          <div class="mascot-speech-wrap">
+            <span class="mascot-app-name">Cestita · Tu compra</span>
+            <div class="mascot-speech-pill" id="header-speech-pill" role="status" aria-live="polite">
+              <span class="mascot-speech-text" id="header-speech-text">¡Listos para empezar la compra!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="options-wrapper">
+          <button
+            type="button"
+            class="options-trigger"
+            id="options-trigger"
+            aria-label="Opciones de la compra"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="options-menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="5" r="1.4" fill="currentColor"></circle>
+              <circle cx="12" cy="12" r="1.4" fill="currentColor"></circle>
+              <circle cx="12" cy="19" r="1.4" fill="currentColor"></circle>
+            </svg>
+          </button>
+
+          <div class="options-menu" id="options-menu" role="menu" aria-label="Gestión de compra">
+            <button type="button" class="menu-item" role="menuitem" id="menu-edit-budget">
+              <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+              <span class="menu-item-meta">
+                <span>Modificar presupuesto</span>
+              </span>
+            </button>
+
+            <button type="button" class="menu-item" role="menuitem" id="menu-undo" disabled>
+              <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7v6h6"></path>
+                <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+              </svg>
+              <span class="menu-item-meta">
+                <span>Deshacer última operación</span>
+                <span class="menu-item-sub" id="menu-undo-desc">Sin cambios recientes</span>
+              </span>
+            </button>
+
+            <div class="menu-divider" role="separator"></div>
+
+            <button type="button" class="menu-item is-emerald" role="menuitem" id="menu-finish-shop">
+              <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <span class="menu-item-meta">
+                <span>Finalizar compra</span>
+                <span class="menu-item-sub">Ver resumen final</span>
+              </span>
+            </button>
+
+            <div class="menu-divider" role="separator"></div>
+
+            <button type="button" class="menu-item is-danger" role="menuitem" id="menu-clear-items" disabled>
+              <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"></path>
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+              </svg>
+              <span class="menu-item-meta">
+                <span>Vaciar lista de productos</span>
+              </span>
+            </button>
+
+            <button type="button" class="menu-item is-danger" role="menuitem" id="menu-new-shop">
+              <svg class="menu-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+              </svg>
+              <span class="menu-item-meta">
+                <span>Nueva compra mensual</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <div class="dashboard-left">
+          <!-- Economic Summary & Progress Card (Unified Budget — No Cheque Split) -->
+          <section class="card summary-card stagger-2" id="summary-card" data-state="green" aria-label="Resumen económico">
+            <div class="hero-balance-block">
+              <div class="hero-label-row">
+                <span class="hero-label" id="hero-balance-label">Dinero restante</span>
+                <span class="status-badge" id="budget-status-badge">
+                  <span class="status-badge-dot" aria-hidden="true"></span>
+                  <span id="budget-status-text">Bajo control</span>
+                </span>
+              </div>
+              <div class="hero-amount-row">
+                <strong class="hero-amount tabular" id="val-remaining">0,00 €</strong>
+                <span class="delta-pill tabular" id="balance-delta" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="secondary-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Presupuesto inicial</span>
+                <span class="metric-value tabular" id="val-budget">0,00 €</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Total gastado</span>
+                <span class="metric-value tabular" id="val-spent">0,00 €</span>
+              </div>
+            </div>
+
+            <div class="progress-section">
+              <div class="progress-meta">
+                <span class="progress-caption">Presupuesto consumido</span>
+                <span class="progress-percent tabular" id="val-percent">0 %</span>
+              </div>
+              <div class="progress-track" role="progressbar" id="budget-progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Porcentaje del presupuesto consumido">
+                <div class="progress-fill" id="progress-fill"></div>
+                <div class="progress-overflow" id="progress-overflow"></div>
+                <div class="progress-limit-notch" id="progress-limit-notch" title="Límite del 100 %"></div>
+              </div>
+            </div>
+
+            <div class="overbudget-banner" id="overbudget-banner" role="alert">
+              <svg class="overbudget-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <path d="M12 9v4"></path>
+                <path d="M12 17h.01"></path>
+              </svg>
+              <span id="overbudget-text"></span>
+            </div>
+          </section>
+
+          <!-- Product Calculator Card -->
+          <section class="card stagger-3" aria-label="Añadir producto">
+            <div class="section-header">
+              <h2 class="section-title">Añadir producto</h2>
+            </div>
+
+            <form class="calc-form" id="product-form" novalidate>
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label class="form-label" for="prod-name">Nombre del producto</label>
+                  <span class="form-hint">Opcional</span>
+                </div>
+                <div class="input-shell">
+                  <input
+                    type="text"
+                    id="prod-name"
+                    class="field-input"
+                    placeholder="Ej. Aceite de oliva, leche, pan..."
+                    maxlength="70"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div class="calc-numeric-row">
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label class="form-label" for="prod-price">Precio por unidad</label>
+                  </div>
+                  <div class="input-shell" id="prod-price-shell">
+                    <input
+                      type="text"
+                      id="prod-price"
+                      class="field-input tabular"
+                      inputmode="decimal"
+                      placeholder="0,00"
+                      autocomplete="off"
+                      aria-describedby="prod-form-error"
+                    />
+                    <span class="input-suffix" aria-hidden="true">€</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label class="form-label" for="prod-units">Unidades</label>
+                    <span class="form-hint">Vacío = 1</span>
+                  </div>
+                  <div class="input-shell" id="prod-units-shell">
+                    <input
+                      type="text"
+                      id="prod-units"
+                      class="field-input tabular"
+                      inputmode="numeric"
+                      placeholder="1 (opcional)"
+                      autocomplete="off"
+                      aria-describedby="prod-form-error"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <p class="field-error" id="prod-form-error" role="alert"></p>
+
+              <div class="calc-preview" id="calc-preview" aria-live="polite">
+                <span class="calc-preview-formula tabular" id="calc-preview-formula">
+                  Introduce el precio unitario para ver el cálculo
+                </span>
+                <span class="calc-preview-total tabular" id="calc-preview-total"></span>
+              </div>
+
+              <button type="submit" class="btn-primary" id="btn-add-product">
+                <svg id="btn-add-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+                <span id="btn-add-label">Añadir a la compra</span>
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Product History Card («Mi compra») -->
+        <section class="card history-card stagger-4" aria-label="Mi compra">
+          <div class="section-header">
+            <h2 class="section-title">Mi compra</h2>
+            <span class="history-count-pill tabular" id="history-count-pill">0 productos</span>
+          </div>
+
+          <div class="history-empty" id="history-empty">
+            <div class="history-empty-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 11 4-7"></path>
+                <path d="m19 11-4-7"></path>
+                <path d="M2 11h20"></path>
+                <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8c.9 0 1.8-.7 2-1.6l1.7-7.4"></path>
+                <path d="m9 11 1 9"></path>
+                <path d="M4.5 15.5h15"></path>
+                <path d="m15 11-1 9"></path>
+              </svg>
+            </div>
+            <p class="history-empty-title">Tu cesta está vacía</p>
+            <p class="history-empty-desc">
+              Añade tu primer producto y Cestita llevará la cuenta al céntimo.
+            </p>
+          </div>
+
+          <ul class="history-list" id="history-list" aria-live="polite"></ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- ====================================================================
+         SCREEN 3: COMPLETION SUMMARY (3D CELEBRATION)
+         ==================================================================== -->
+    <main id="screen-summary" class="screen summary-screen" aria-label="Resumen final de la compra">
+      <div class="completion-container">
+        <div class="completion-mascot-stage mascot-3d-host" id="summary-mascot-slot" aria-hidden="true"></div>
+
+        <div class="completion-header">
+          <h1 class="completion-title" id="summary-title">¡Compra completada!</h1>
+          <p class="completion-subtitle" id="summary-subtitle">
+            ¡Has conseguido mantenerte dentro del presupuesto!
+          </p>
+        </div>
+
+        <div class="completion-card">
+          <div class="completion-hero" id="summary-hero-box">
+            <div class="completion-hero-label" id="summary-hero-label">Dinero restante</div>
+            <div class="completion-hero-value tabular" id="summary-hero-value">0,00 €</div>
+          </div>
+
+          <div class="completion-stats-grid">
+            <div class="stat-tile">
+              <span class="stat-tile-label">Presupuesto inicial</span>
+              <span class="stat-tile-value tabular" id="summary-budget">0,00 €</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Total gastado</span>
+              <span class="stat-tile-value tabular" id="summary-spent">0,00 €</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Productos registrados</span>
+              <span class="stat-tile-value tabular" id="summary-items-count">0</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Unidades totales</span>
+              <span class="stat-tile-value tabular" id="summary-units-count">0</span>
+            </div>
+            <div class="stat-tile is-full">
+              <span class="stat-tile-label">Porcentaje del presupuesto utilizado</span>
+              <span class="stat-tile-value tabular" id="summary-percent">0 %</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="completion-actions">
+          <button type="button" class="btn-primary" id="btn-summary-new-shop">
+            <span>Comenzar nueva compra mensual</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+            </svg>
+          </button>
+          <button type="button" class="btn-ghost" id="btn-summary-reopen">
+            Volver a editar esta compra
+          </button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- MODAL: MODIFY INITIAL BUDGET -->
+  <div class="modal-backdrop" id="modal-edit-budget" role="dialog" aria-modal="true" aria-labelledby="modal-budget-title" aria-hidden="true">
+    <form class="modal-dialog" id="edit-budget-form" novalidate>
+      <h3 class="modal-title" id="modal-budget-title">Modificar presupuesto inicial</h3>
+      <p class="modal-body">
+        Ajusta el importe total para este mes. Tus productos registrados se mantendrán intactos.
+      </p>
+      <div>
+        <div class="budget-input-wrap" id="edit-budget-wrap">
+          <input
+            type="text"
+            id="edit-budget-input"
+            class="budget-input tabular"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="300,00"
+            aria-label="Nuevo presupuesto mensual en euros"
+          />
+          <span class="budget-currency" aria-hidden="true">€</span>
+        </div>
+        <p class="field-error" id="edit-budget-error" role="alert"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" id="edit-budget-cancel">Cancelar</button>
+        <button type="submit" class="btn-modal-confirm">Guardar cambio</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: GENERIC CONFIRMATION DIALOG -->
+  <div class="modal-backdrop" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="modal-confirm-title">Confirmar acción</h3>
+      <p class="modal-body" id="modal-confirm-body"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" id="modal-confirm-cancel">Cancelar</button>
+        <button type="button" class="btn-modal-confirm" id="modal-confirm-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Confirmation Toast -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite">
+    <div class="toast-pill" id="toast-pill">
+      <span class="toast-dot" aria-hidden="true"></span>
+      <span id="toast-text"></span>
+    </div>
+  </div>
+
+  <script type="module">
+    /* ==========================================================================
+       1. CONSTANTS, STORAGE & EXACT INTEGER-CENTS ARITHMETIC
+       ========================================================================== */
+    const STORAGE_KEY = 'cestita_monthly_shop_v2';
+    const LEGACY_STORAGE_KEY = 'cestin_monthly_shop_v1';
+    const MAX_BUDGET_CENTS = 99999999; // 999.999,99 €
+    const MAX_PRICE_CENTS = 9999999;   // 99.999,99 €
+    const MAX_UNITS = 9999;
+    const MAX_UNDO_HISTORY = 15;
+
+    const prefersReducedMotion = () =>
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const Storage = {
+      memoryFallback: null,
+      save(data) {
+        const payload = JSON.stringify(data);
+        this.memoryFallback = payload;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, payload);
+        } catch (_) {
+          // Graceful degradation inside restricted sandboxes
+        }
+      },
+      load() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        if (this.memoryFallback) {
+          try { return JSON.parse(this.memoryFallback); } catch (_) { return null; }
+        }
+        return null;
+      }
+    };
+
+    /**
+     * String-based integer cents parser (zero IEEE-754 floating-point drift).
+     * allowZeroOrEmpty=true is used for the optional Cheque Ahorro input.
+     */
+    function parseEurosToCents(rawValue, { maxCents = MAX_PRICE_CENTS, allowZeroOrEmpty = false } = {}) {
+      const cleaned = String(rawValue ?? '')
+        .trim()
+        .replace(/€/g, '')
+        .replace(/\s+/g, '');
+
+      if (!cleaned) {
+        if (allowZeroOrEmpty) {
+          return { valid: true, empty: true, cents: 0, error: '' };
+        }
+        return { valid: false, empty: true, cents: 0, error: 'Introduce un importe en euros.' };
+      }
+
+      if (cleaned.startsWith('-')) {
+        return { valid: false, empty: false, cents: 0, error: 'El importe no puede ser negativo.' };
+      }
+
+      let normalized = cleaned;
+      if (cleaned.includes(',') && cleaned.includes('.')) {
+        if (cleaned.lastIndexOf(',') > cleaned.lastIndexOf('.')) {
+          normalized = cleaned.replace(/\./g, '').replace(',', '.');
+        } else {
+          normalized = cleaned.replace(/,/g, '');
+        }
+      } else if (cleaned.includes(',')) {
+        const parts = cleaned.split(',');
+        if (parts.length > 2) {
+          return { valid: false, empty: false, cents: 0, error: 'Formato de importe no válido.' };
+        }
+        normalized = cleaned.replace(',', '.');
+      } else if (cleaned.includes('.')) {
+        const parts = cleaned.split('.');
+        if (parts.length > 2) {
+          if (parts.slice(1).every(p => p.length === 3)) {
+            normalized = parts.join('');
+          } else {
+            return { valid: false, empty: false, cents: 0, error: 'Formato de importe no válido.' };
+          }
+        }
+      }
+
+      if (!/^\d+(\.\d+)?$/.test(normalized)) {
+        return { valid: false, empty: false, cents: 0, error: 'Introduce un importe numérico válido (ej. 12,50).' };
+      }
+
+      const [wholeStr, fracStr = ''] = normalized.split('.');
+      if (fracStr.length > 2) {
+        return { valid: false, empty: false, cents: 0, error: 'Usa como máximo 2 decimales (céntimos).' };
+      }
+
+      const whole = parseInt(wholeStr, 10);
+      const frac = parseInt(fracStr.padEnd(2, '0'), 10);
+      const cents = whole * 100 + frac;
+
+      if (!Number.isSafeInteger(cents) || cents < 0) {
+        return { valid: false, empty: false, cents: 0, error: 'Importe no válido.' };
+      }
+
+      if (!allowZeroOrEmpty && cents === 0) {
+        return { valid: false, empty: false, cents: 0, error: 'El importe debe ser mayor que 0,00 €.' };
+      }
+
+      if (cents > maxCents) {
+        return { valid: false, empty: false, cents: 0, error: `El importe máximo permitido es ${formatEuros(maxCents)}.` };
+      }
+
+      return { valid: true, empty: false, cents, error: '' };
+    }
+
+    function parseUnits(rawValue) {
+      const cleaned = String(rawValue ?? '').trim();
+      if (cleaned === '') {
+        return { valid: true, value: 1, defaulted: true, error: '' };
+      }
+      if (!/^\d+$/.test(cleaned)) {
+        return { valid: false, value: 0, defaulted: false, error: 'Las unidades deben ser un número entero mayor que 0.' };
+      }
+      const value = parseInt(cleaned, 10);
+      if (value < 1) {
+        return { valid: false, value: 0, defaulted: false, error: 'Las unidades deben ser al menos 1.' };
+      }
+      if (value > MAX_UNITS) {
+        return { valid: false, value: 0, defaulted: false, error: `Máximo ${MAX_UNITS} unidades por producto.` };
+      }
+      return { valid: true, value, defaulted: false, error: '' };
+    }
+
+    function formatEuros(cents) {
+      const safe = Math.round(Number(cents) || 0);
+      const isNeg = safe < 0;
+      const abs = Math.abs(safe);
+      const whole = Math.floor(abs / 100);
+      const frac = String(abs % 100).padStart(2, '0');
+      const wholeGrouped = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return `${isNeg ? '−' : ''}${wholeGrouped},${frac}\u00A0€`;
+    }
+
+    function formatEurosForInput(cents) {
+      const abs = Math.abs(Math.round(Number(cents) || 0));
+      const whole = Math.floor(abs / 100);
+      const frac = String(abs % 100).padStart(2, '0');
+      return `${whole},${frac}`;
+    }
+
+    function formatPercent(percentNumber) {
+      const val = Math.max(0, Number(percentNumber) || 0);
+      if (val === 0) return '0\u00A0%';
+      const rounded = Math.round(val * 10) / 10;
+      return `${rounded.toFixed(1).replace('.', ',')}\u00A0%`;
+    }
+
+    function unitLabel(qty) {
+      return qty === 1 ? '1 unidad' : `${qty} unidades`;
+    }
+
+    /* ==========================================================================
+       2. EXTRA-ADORABLE FULL 3D MASCOT ENGINE ("CESTITA" — THREE.JS WEBGL)
+          Single shared WebGLRenderer mounted seamlessly onto whichever screen
+          is active, with studio lighting, chubby soft-vinyl proportions,
+          expressive blinking eyes, sprouting leaf, 3D mini calculator with
+          animated keys & LCD, and 3D coins / stars / confetti / sweat drop.
+       ========================================================================== */
+    class Cestita3DEngine {
+      constructor() {
+        this.THREE = null;
+        this.renderer = null;
+        this.scene = null;
+        this.camera = null;
+        this.hostEl = null;
+        this.resizeObserver = null;
+        this.ready = false;
+
+        this.mood = 'idle';
+        this.moodEnteredAt = 0;
+        this.prop = 'cart'; // 'cart' on Welcome screen | 'calc' on Dashboard & Summary
+        this.propChangedAt = 0;
+        this.spinBoost = 0;
+
+        this.clockTime = 0;
+        this.lastFrameTime = 0;
+        this.rafId = null;
+
+        // Pointer subtle look-at target (-1..1)
+        this.pointerX = 0;
+        this.pointerY = 0;
+        this.smoothLookX = 0;
+        this.smoothLookY = 0;
+
+        // Smooth blended pose state (eliminates sudden pops between moods)
+        this.pose = {
+          posY: -0.04,
+          scaleX: 1, scaleY: 1, scaleZ: 1,
+          rotX: 0, rotY: 0, rotZ: 0,
+          armLZ: 0, armLX: 0,
+          armRZ: 0, armRX: 0,
+          calcX: 1.24, calcY: -0.22, calcRZ: -0.12,
+          cartX: 2.8, cartY: -0.34, cartTiltZ: 0
+        };
+
+        // Rig references
+        this.rig = {};
+        this.lcdCtx = null;
+        this.lcdTex = null;
+        this.lastLcdKey = '';
+      }
+
+      async init(initialHostEl) {
+        this.hostEl = initialHostEl;
+        this._renderFallbackSVG(initialHostEl);
+
+        try {
+          const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.164.0/build/three.module.js');
+          this.THREE = THREE;
+          this._buildScene();
+          this.ready = true;
+          this._applyPropVisibility();
+          this._applyMoodVisibility(this.mood);
+          this.mountTo(this.hostEl);
+          this._bindGlobalEvents();
+          this.lastFrameTime = performance.now();
+          this._loop(this.lastFrameTime);
+        } catch (err) {
+          this.ready = false;
+        }
+      }
+
+      _renderFallbackSVG(el) {
+        if (!el || el.querySelector('.mascot-fallback-svg')) return;
+        el.innerHTML = `
+          <svg class="mascot-fallback-svg" viewBox="0 0 180 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="fbBody" cx="38%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#48E5A8"/>
+                <stop offset="55%" stop-color="#1EC98B"/>
+                <stop offset="100%" stop-color="#0C8D61"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="82" cy="148" rx="42" ry="9" fill="#14221C" opacity="0.16"/>
+            <ellipse cx="54" cy="40" rx="14" ry="18" transform="rotate(-16 54 40)" fill="#18B87E"/>
+            <ellipse cx="55" cy="42" rx="7.5" ry="10" transform="rotate(-16 55 42)" fill="#D1FAE5"/>
+            <ellipse cx="110" cy="40" rx="14" ry="18" transform="rotate(16 110 40)" fill="#18B87E"/>
+            <ellipse cx="109" cy="42" rx="7.5" ry="10" transform="rotate(16 109 42)" fill="#D1FAE5"/>
+            <rect x="34" y="38" width="96" height="96" rx="48" fill="url(#fbBody)"/>
+            <ellipse cx="82" cy="108" rx="31" ry="22" fill="#F2FEF9"/>
+            <circle cx="64" cy="80" r="8.5" fill="#11221B"/>
+            <circle cx="67" cy="77" r="3" fill="#FFF"/>
+            <circle cx="61.5" cy="82.5" r="1.4" fill="#FFF"/>
+            <circle cx="100" cy="80" r="8.5" fill="#11221B"/>
+            <circle cx="103" cy="77" r="3" fill="#FFF"/>
+            <circle cx="97.5" cy="82.5" r="1.4" fill="#FFF"/>
+            <ellipse cx="49" cy="91" rx="8" ry="4.8" fill="#FF8FA3" opacity="0.65"/>
+            <ellipse cx="115" cy="91" rx="8" ry="4.8" fill="#FF8FA3" opacity="0.65"/>
+            <path d="M75 91 Q82 99 89 91" stroke="#11221B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <rect x="128" y="88" width="38" height="48" rx="10" fill="#1E293B"/>
+            <rect x="133" y="94" width="28" height="12" rx="4" fill="#A7F3D0"/>
+          </svg>
+        `;
+      }
+
+      _createStudioEnvMap() {
+        const THREE = this.THREE;
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+
+        // Soft warm pastel studio sky-to-floor gradient
+        const bg = ctx.createLinearGradient(0, 0, 0, 256);
+        bg.addColorStop(0, '#FFFFFF');
+        bg.addColorStop(0.35, '#FFFBF2');
+        bg.addColorStop(0.65, '#E9FBF3');
+        bg.addColorStop(1, '#D3F4E5');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 512, 256);
+
+        // Soft studio lightboxes for glossy Pixar-style specular wrap
+        const addSoftbox = (x, y, rx, ry, color) => {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(rx, ry);
+          const g = ctx.createRadialGradient(0, 0, 0.05, 0, 0, 1);
+          g.addColorStop(0, color);
+          g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, 1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+        addSoftbox(140, 62, 95, 42, 'rgba(255, 255, 255, 0.95)');
+        addSoftbox(385, 86, 85, 46, 'rgba(225, 248, 255, 0.78)');
+        addSoftbox(260, 28, 120, 28, 'rgba(255, 252, 240, 0.85)');
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.mapping = THREE.EquirectangularReflectionMapping;
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const pmrem = new THREE.PMREMGenerator(this.renderer);
+        pmrem.compileEquirectangularShader();
+        const rt = pmrem.fromEquirectangular(tex);
+        tex.dispose();
+        pmrem.dispose();
+        return rt.texture;
+      }
+
+      _buildScene() {
+        const THREE = this.THREE;
+        this.scene = new THREE.Scene();
+
+        this.camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+        this.camera.position.set(0.18, 0.34, 5.65);
+        this.camera.lookAt(0.18, 0.04, 0);
+
+        this.renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.06;
+
+        // Soft Studio Environment Reflections (makes vinyl, eyes & chrome cart glow smoothly)
+        this.scene.environment = this._createStudioEnvMap();
+
+        // Warm Pixar-Style Soft Studio Lighting (rich balanced contrast)
+        const hemi = new THREE.HemisphereLight(0xFFFDF8, 0x9DE7C8, 0.90);
+        this.scene.add(hemi);
+
+        const keyLight = new THREE.DirectionalLight(0xFFF9EE, 1.24);
+        keyLight.position.set(3.0, 4.6, 4.4);
+        this.scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0xD8F2FF, 0.45);
+        fillLight.position.set(-3.6, 1.8, 2.6);
+        this.scene.add(fillLight);
+
+        const rimLight = new THREE.DirectionalLight(0x6EE7B7, 0.72);
+        rimLight.position.set(-1.5, 3.2, -3.6);
+        this.scene.add(rimLight);
+
+        // Ultra-Polished Soft-Vinyl Materials
+        const bodyMat = new THREE.MeshPhysicalMaterial({
+          color: 0x16B87E,
+          roughness: 0.30,
+          metalness: 0.02,
+          clearcoat: 0.38,
+          clearcoatRoughness: 0.26,
+          envMapIntensity: 0.56
+        });
+
+        const earInnerMat = new THREE.MeshPhysicalMaterial({
+          color: 0xCCFCE9,
+          roughness: 0.44,
+          clearcoat: 0.18,
+          envMapIntensity: 0.5
+        });
+
+        const leafMat = new THREE.MeshPhysicalMaterial({
+          color: 0x5EEAD4,
+          roughness: 0.26,
+          clearcoat: 0.45,
+          envMapIntensity: 0.8
+        });
+
+        const footMat = new THREE.MeshPhysicalMaterial({
+          color: 0x0B7D56,
+          roughness: 0.36,
+          clearcoat: 0.28,
+          envMapIntensity: 0.65
+        });
+
+        const eyeBlackMat = new THREE.MeshPhysicalMaterial({
+          color: 0x0E1B16,
+          roughness: 0.04,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.02,
+          envMapIntensity: 1.3
+        });
+
+        const whiteGlossMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+
+        const blushMat = new THREE.MeshStandardMaterial({
+          color: 0xFF889E,
+          roughness: 0.55,
+          transparent: true,
+          opacity: 0.86
+        });
+
+        const darkInkMat = new THREE.MeshPhysicalMaterial({
+          color: 0x13241D,
+          roughness: 0.22,
+          clearcoat: 0.35
+        });
+
+        const tongueMat = new THREE.MeshPhysicalMaterial({
+          color: 0xFB7185,
+          roughness: 0.32,
+          clearcoat: 0.35
+        });
+
+        // Soft Studio Contact Shadow
+        const shadowCanvas = document.createElement('canvas');
+        shadowCanvas.width = 256;
+        shadowCanvas.height = 128;
+        const sctx = shadowCanvas.getContext('2d');
+        const sgrad = sctx.createRadialGradient(128, 64, 6, 128, 64, 118);
+        sgrad.addColorStop(0, 'rgba(18, 42, 33, 0.28)');
+        sgrad.addColorStop(0.58, 'rgba(18, 42, 33, 0.11)');
+        sgrad.addColorStop(1, 'rgba(18, 42, 33, 0)');
+        sctx.fillStyle = sgrad;
+        sctx.fillRect(0, 0, 256, 128);
+        const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+        const shadowMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.85, 1.38),
+          new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+        );
+        shadowMesh.rotation.x = -Math.PI / 2;
+        shadowMesh.position.set(0.18, -1.16, 0);
+        this.scene.add(shadowMesh);
+        this.rig.shadow = shadowMesh;
+
+        // Master Root Group (offset slightly left so cart / calculator balances composition)
+        const root = new THREE.Group();
+        root.position.set(-0.34, -0.04, 0);
+        this.scene.add(root);
+        this.rig.root = root;
+
+        // ULTRA-SMOOTH SPLINE-REVOLVED MOCHI BODY (72 vertical spline pts x 84 radial segments = zero facets!)
+        const bodyControlPts = [
+          new THREE.Vector2(0.001, -0.96),
+          new THREE.Vector2(0.32,  -0.955),
+          new THREE.Vector2(0.68,  -0.86),
+          new THREE.Vector2(0.95,  -0.62),
+          new THREE.Vector2(1.055, -0.26),
+          new THREE.Vector2(1.045,  0.12),
+          new THREE.Vector2(0.955,  0.48),
+          new THREE.Vector2(0.76,   0.78),
+          new THREE.Vector2(0.46,   0.945),
+          new THREE.Vector2(0.18,   0.992),
+          new THREE.Vector2(0.001,  1.00)
+        ];
+        const bodySpline = new THREE.SplineCurve(bodyControlPts);
+        const smoothProfile = bodySpline.getPoints(72);
+        const bodyGeo = new THREE.LatheGeometry(smoothProfile, 84);
+        bodyGeo.computeVertexNormals();
+        const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+        bodyMesh.scale.set(1.02, 1.0, 0.94);
+        root.add(bodyMesh);
+        this.rig.body = bodyMesh;
+
+        // Ultra-Smooth Cream Belly Patch with Centered Subtle Euro Emblem
+        const bellyCanvas = document.createElement('canvas');
+        bellyCanvas.width = 512;
+        bellyCanvas.height = 512;
+        const bctx = bellyCanvas.getContext('2d');
+        bctx.fillStyle = '#F2FEF8';
+        bctx.fillRect(0, 0, 512, 512);
+        bctx.fillStyle = 'rgba(5, 150, 105, 0.44)';
+        bctx.font = '800 138px Outfit, sans-serif';
+        bctx.textAlign = 'center';
+        bctx.textBaseline = 'middle';
+        bctx.fillText('€', 256, 268);
+        const bellyTex = new THREE.CanvasTexture(bellyCanvas);
+        bellyTex.colorSpace = THREE.SRGBColorSpace;
+        bellyTex.anisotropy = 4;
+
+        const bellyMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.64, 60, 48),
+          new THREE.MeshPhysicalMaterial({ map: bellyTex, roughness: 0.48, clearcoat: 0.12, envMapIntensity: 0.45 })
+        );
+        bellyMesh.scale.set(0.56, 0.84, 1.04);
+        bellyMesh.position.set(0, -0.34, 0.64);
+        bellyMesh.rotation.y = -Math.PI / 2;
+        root.add(bellyMesh);
+
+        // Silky High-Poly Rounded Chubby Ears
+        const makeEar = (side) => {
+          const earPivot = new THREE.Group();
+          earPivot.position.set(side * 0.55, 0.82, 0.04);
+          earPivot.rotation.z = -side * 0.36;
+
+          const outer = new THREE.Mesh(new THREE.SphereGeometry(0.28, 48, 38), bodyMat);
+          outer.scale.set(0.86, 1.12, 0.64);
+          outer.position.set(0, 0.14, 0);
+          earPivot.add(outer);
+
+          const inner = new THREE.Mesh(new THREE.SphereGeometry(0.16, 36, 28), earInnerMat);
+          inner.scale.set(0.78, 1.0, 0.46);
+          inner.position.set(0, 0.12, 0.11);
+          earPivot.add(inner);
+
+          root.add(earPivot);
+          return earPivot;
+        };
+        this.rig.earLeft = makeEar(-1);
+        this.rig.earRight = makeEar(1);
+
+        // Smooth Curved Sprout Stem & Plump High-Poly Leaves
+        const sproutPivot = new THREE.Group();
+        sproutPivot.position.set(0, 0.96, 0.02);
+        const stemCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, 0, 0),
+          new THREE.Vector3(-0.015, 0.11, 0.01),
+          new THREE.Vector3(0.01, 0.22, 0.0)
+        ]);
+        const stem = new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 24, 0.034, 20, false), footMat);
+        sproutPivot.add(stem);
+
+        const leafL = new THREE.Mesh(new THREE.SphereGeometry(0.145, 36, 28), leafMat);
+        leafL.scale.set(1.38, 0.48, 0.74);
+        leafL.position.set(-0.14, 0.24, 0);
+        leafL.rotation.z = 0.42;
+        sproutPivot.add(leafL);
+
+        const leafR = new THREE.Mesh(new THREE.SphereGeometry(0.115, 36, 28), leafMat);
+        leafR.scale.set(1.28, 0.45, 0.70);
+        leafR.position.set(0.125, 0.215, 0.02);
+        leafR.rotation.z = -0.48;
+        sproutPivot.add(leafR);
+
+        root.add(sproutPivot);
+        this.rig.sprout = sproutPivot;
+
+        // Smooth Bean Feet
+        const makeFoot = (side) => {
+          const foot = new THREE.Mesh(new THREE.SphereGeometry(0.24, 40, 32), footMat);
+          foot.scale.set(1.06, 0.64, 1.26);
+          foot.position.set(side * 0.42, -0.96, 0.16);
+          root.add(foot);
+          return foot;
+        };
+        this.rig.footLeft = makeFoot(-1);
+        this.rig.footRight = makeFoot(1);
+
+        // Ultra-Smooth Chubby Arms
+        const makeArm = (side) => {
+          const armPivot = new THREE.Group();
+          armPivot.position.set(side * 0.93, -0.02, 0.16);
+          const armGeo = new THREE.CapsuleGeometry(0.165, 0.24, 24, 40);
+          const armMesh = new THREE.Mesh(armGeo, bodyMat);
+          armMesh.position.set(side * 0.12, -0.14, 0.06);
+          armMesh.rotation.z = side * 0.55;
+          armPivot.add(armMesh);
+          root.add(armPivot);
+          return armPivot;
+        };
+        this.rig.armLeft = makeArm(-1);
+        this.rig.armRight = makeArm(1);
+
+        // FACE GROUP
+        const faceGroup = new THREE.Group();
+        faceGroup.position.set(0, 0.22, 0.87);
+        root.add(faceGroup);
+        this.rig.face = faceGroup;
+
+        // Silky Rosy Cheeks
+        const cheekL = new THREE.Mesh(new THREE.SphereGeometry(0.14, 36, 28), blushMat);
+        cheekL.scale.set(1.25, 0.72, 0.42);
+        cheekL.position.set(-0.56, -0.16, -0.02);
+        faceGroup.add(cheekL);
+
+        const cheekR = cheekL.clone();
+        cheekR.position.x = 0.56;
+        faceGroup.add(cheekR);
+        this.rig.cheekL = cheekL;
+        this.rig.cheekR = cheekR;
+
+        // Helper for ultra-smooth rounded candy arcs (torus + round end caps!)
+        const makeSmoothArc = (radius, tube, mat) => {
+          const g = new THREE.Group();
+          const arc = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 24, 48, Math.PI), mat);
+          const capGeo = new THREE.SphereGeometry(tube, 20, 16);
+          const capL = new THREE.Mesh(capGeo, mat);
+          capL.position.set(-radius, 0, 0);
+          const capR = new THREE.Mesh(capGeo, mat);
+          capR.position.set(radius, 0, 0);
+          g.add(arc, capL, capR);
+          return g;
+        };
+
+        // --- EYES: Normal Big Glossy Kawaii Eyes with Dual Catchlights ---
+        const eyesNormalGroup = new THREE.Group();
+        const makeEye = (side) => {
+          const g = new THREE.Group();
+          g.position.set(side * 0.34, 0.05, 0.06);
+          g.rotation.y = side * 0.18;
+
+          const ball = new THREE.Mesh(new THREE.SphereGeometry(0.168, 44, 36), eyeBlackMat);
+          ball.scale.set(0.92, 1.08, 0.72);
+          g.add(ball);
+
+          const shine1 = new THREE.Mesh(new THREE.SphereGeometry(0.056, 24, 20), whiteGlossMat);
+          shine1.position.set(0.048, 0.058, 0.109);
+          g.add(shine1);
+
+          const shine2 = new THREE.Mesh(new THREE.SphereGeometry(0.025, 20, 16), whiteGlossMat);
+          shine2.position.set(-0.042, -0.052, 0.111);
+          g.add(shine2);
+
+          return g;
+        };
+        this.rig.eyeL = makeEye(-1);
+        this.rig.eyeR = makeEye(1);
+        eyesNormalGroup.add(this.rig.eyeL, this.rig.eyeR);
+        faceGroup.add(eyesNormalGroup);
+        this.rig.eyesNormal = eyesNormalGroup;
+
+        // --- EYES: Happy Silky Crescent Arcs (^ ^) with Rounded Caps ---
+        const eyesHappyGroup = new THREE.Group();
+        const hEyeL = makeSmoothArc(0.135, 0.036, darkInkMat);
+        hEyeL.position.set(-0.34, 0.02, 0.11);
+        hEyeL.rotation.y = -0.18;
+        const hEyeR = makeSmoothArc(0.135, 0.036, darkInkMat);
+        hEyeR.position.set(0.34, 0.02, 0.11);
+        hEyeR.rotation.y = 0.18;
+        eyesHappyGroup.add(hEyeL, hEyeR);
+        eyesHappyGroup.visible = false;
+        faceGroup.add(eyesHappyGroup);
+        this.rig.eyesHappy = eyesHappyGroup;
+
+        // --- EYES: Surprised Wide Cute Eyes ---
+        const eyesSurprisedGroup = new THREE.Group();
+        const makeSurprisedEye = (side) => {
+          const g = new THREE.Group();
+          g.position.set(side * 0.34, 0.06, 0.07);
+          g.rotation.y = side * 0.18;
+          const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.188, 40, 32), whiteGlossMat);
+          sclera.scale.set(0.95, 1.05, 0.65);
+          g.add(sclera);
+          const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.088, 32, 24), eyeBlackMat);
+          pupil.position.set(0, 0, 0.095);
+          g.add(pupil);
+          const sp = new THREE.Mesh(new THREE.SphereGeometry(0.032, 18, 16), whiteGlossMat);
+          sp.position.set(0.028, 0.032, 0.165);
+          g.add(sp);
+          return g;
+        };
+        eyesSurprisedGroup.add(makeSurprisedEye(-1), makeSurprisedEye(1));
+        eyesSurprisedGroup.visible = false;
+        faceGroup.add(eyesSurprisedGroup);
+        this.rig.eyesSurprised = eyesSurprisedGroup;
+
+        // Smooth Expressive Eyebrows
+        const browGeo = new THREE.CapsuleGeometry(0.026, 0.14, 14, 24);
+        const browL = new THREE.Mesh(browGeo, footMat);
+        browL.position.set(-0.33, 0.29, 0.07);
+        browL.rotation.z = Math.PI / 2;
+        const browR = new THREE.Mesh(browGeo, footMat);
+        browR.position.set(0.33, 0.29, 0.07);
+        browR.rotation.z = Math.PI / 2;
+        faceGroup.add(browL, browR);
+        this.rig.browL = browL;
+        this.rig.browR = browR;
+
+        // --- MOUTHS (Silky High-Poly) ---
+        const mouthSmile = makeSmoothArc(0.125, 0.03, darkInkMat);
+        mouthSmile.rotation.z = Math.PI;
+        mouthSmile.position.set(0, -0.08, 0.13);
+        faceGroup.add(mouthSmile);
+        this.rig.mouthSmile = mouthSmile;
+
+        const mouthOpenGroup = new THREE.Group();
+        mouthOpenGroup.position.set(0, -0.11, 0.12);
+        const openBack = new THREE.Mesh(
+          new THREE.SphereGeometry(0.142, 36, 28, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54),
+          darkInkMat
+        );
+        openBack.scale.set(1.2, 0.95, 0.5);
+        mouthOpenGroup.add(openBack);
+        const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.086, 28, 22), tongueMat);
+        tongue.scale.set(1.16, 0.65, 0.52);
+        tongue.position.set(0, -0.075, 0.036);
+        mouthOpenGroup.add(tongue);
+        mouthOpenGroup.visible = false;
+        faceGroup.add(mouthOpenGroup);
+        this.rig.mouthOpen = mouthOpenGroup;
+
+        const mouthO = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.028, 24, 44), darkInkMat);
+        mouthO.scale.set(0.92, 1.15, 0.82);
+        mouthO.position.set(0, -0.15, 0.14);
+        mouthO.visible = false;
+        faceGroup.add(mouthO);
+        this.rig.mouthO = mouthO;
+
+        const mouthThink = new THREE.Mesh(new THREE.CapsuleGeometry(0.024, 0.11, 14, 24), darkInkMat);
+        mouthThink.rotation.z = Math.PI / 2 + 0.12;
+        mouthThink.position.set(0.02, -0.13, 0.14);
+        mouthThink.visible = false;
+        faceGroup.add(mouthThink);
+        this.rig.mouthThink = mouthThink;
+
+        // ====================================================================
+        // PROP A: ULTRA-CUTE POLISHED 3D SHOPPING CART (WELCOME SCREEN!)
+        // ====================================================================
+        const cartGroup = new THREE.Group();
+        cartGroup.position.set(1.24, -0.34, 0.24);
+        cartGroup.rotation.set(0.04, -0.46, 0);
+        this.scene.add(cartGroup);
+        this.rig.cart = cartGroup;
+
+        const chromeMat = new THREE.MeshPhysicalMaterial({
+          color: 0x94A3B8,
+          metalness: 0.72,
+          roughness: 0.22,
+          clearcoat: 0.55,
+          envMapIntensity: 1.05
+        });
+        const cartGripMat = new THREE.MeshPhysicalMaterial({
+          color: 0x10B981,
+          roughness: 0.26,
+          clearcoat: 0.55
+        });
+        const wheelTireMat = new THREE.MeshPhysicalMaterial({
+          color: 0x1E293B,
+          roughness: 0.42,
+          clearcoat: 0.2
+        });
+        const cartBaseTrayMat = new THREE.MeshPhysicalMaterial({
+          color: 0xD1FAE5,
+          roughness: 0.35,
+          transparent: true,
+          opacity: 0.62
+        });
+
+        const addWire = (p1, p2, radius = 0.024, mat = chromeMat) => {
+          const dir = new THREE.Vector3().subVectors(p2, p1);
+          const len = dir.length();
+          const cyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 18), mat);
+          cyl.position.copy(p1).add(p2).multiplyScalar(0.5);
+          cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+          cartGroup.add(cyl);
+          const cap = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.04, 14, 12), mat);
+          cap.position.copy(p1);
+          cartGroup.add(cap);
+          const cap2 = cap.clone();
+          cap2.position.copy(p2);
+          cartGroup.add(cap2);
+        };
+
+        const bBot = [
+          new THREE.Vector3(-0.42, -0.26, -0.28),
+          new THREE.Vector3( 0.40, -0.22, -0.26),
+          new THREE.Vector3( 0.40, -0.22,  0.26),
+          new THREE.Vector3(-0.42, -0.26,  0.28)
+        ];
+        const bTop = [
+          new THREE.Vector3(-0.52,  0.34, -0.34),
+          new THREE.Vector3( 0.54,  0.30, -0.31),
+          new THREE.Vector3( 0.54,  0.30,  0.31),
+          new THREE.Vector3(-0.52,  0.34,  0.34)
+        ];
+
+        for (let i = 0; i < 4; i++) {
+          const n = (i + 1) % 4;
+          addWire(bBot[i], bBot[n], 0.024);
+          addWire(bTop[i], bTop[n], 0.028);
+          addWire(bBot[i], bTop[i], 0.026);
+          const m1 = new THREE.Vector3().lerpVectors(bBot[i], bTop[i], 0.52);
+          const m2 = new THREE.Vector3().lerpVectors(bBot[n], bTop[n], 0.52);
+          addWire(m1, m2, 0.019);
+        }
+        [0.33, 0.66].forEach(f => {
+          addWire(new THREE.Vector3().lerpVectors(bBot[0], bBot[1], f), new THREE.Vector3().lerpVectors(bTop[0], bTop[1], f), 0.017);
+          addWire(new THREE.Vector3().lerpVectors(bBot[3], bBot[2], f), new THREE.Vector3().lerpVectors(bTop[3], bTop[2], f), 0.017);
+          addWire(new THREE.Vector3().lerpVectors(bBot[1], bBot[2], f), new THREE.Vector3().lerpVectors(bTop[1], bTop[2], f), 0.017);
+          addWire(new THREE.Vector3().lerpVectors(bBot[0], bBot[3], f), new THREE.Vector3().lerpVectors(bTop[0], bTop[3], f), 0.017);
+        });
+
+        const floorPlate = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.025, 0.50), cartBaseTrayMat);
+        floorPlate.position.set(-0.01, -0.24, 0);
+        cartGroup.add(floorPlate);
+
+        [-1, 1].forEach(sz => {
+          const hCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.44, -0.24, sz * 0.28),
+            new THREE.Vector3(-0.56,  0.34, sz * 0.34),
+            new THREE.Vector3(-0.72,  0.54, sz * 0.33)
+          ]);
+          cartGroup.add(new THREE.Mesh(new THREE.TubeGeometry(hCurve, 28, 0.028, 18, false), chromeMat));
+
+          const legCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.40, -0.26, sz * 0.27),
+            new THREE.Vector3(-0.34, -0.58, sz * 0.27),
+            new THREE.Vector3( 0.34, -0.58, sz * 0.25)
+          ]);
+          cartGroup.add(new THREE.Mesh(new THREE.TubeGeometry(legCurve, 28, 0.026, 18, false), chromeMat));
+        });
+
+        const handleGrip = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.58, 18, 28), cartGripMat);
+        handleGrip.rotation.x = Math.PI / 2;
+        handleGrip.position.set(-0.72, 0.54, 0);
+        cartGroup.add(handleGrip);
+
+        this.rig.cartWheels = [];
+        const wheelCoords = [
+          [-0.34, -0.66, -0.27],
+          [ 0.34, -0.66, -0.25],
+          [-0.34, -0.66,  0.27],
+          [ 0.34, -0.66,  0.25]
+        ];
+        wheelCoords.forEach(([wx, wy, wz]) => {
+          const wg = new THREE.Group();
+          wg.position.set(wx, wy, wz);
+          const tire = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.036, 18, 32), wheelTireMat);
+          const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.05, 24), chromeMat);
+          hub.rotation.x = Math.PI / 2;
+          const spoke = new THREE.Mesh(new THREE.SphereGeometry(0.02, 12, 10), cartGripMat);
+          spoke.position.set(0.035, 0, 0.028);
+          wg.add(tire, hub, spoke);
+          cartGroup.add(wg);
+          this.rig.cartWheels.push(wg);
+        });
+
+        // Cute Glossy Mini Groceries Nestled Inside the Cart!
+        const groceries = new THREE.Group();
+        cartGroup.add(groceries);
+        this.rig.cartItems = groceries;
+
+        const appleGroup = new THREE.Group();
+        appleGroup.position.set(0.18, 0.08, 0.08);
+        const appleMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.19, 36, 28),
+          new THREE.MeshPhysicalMaterial({ color: 0xF43F5E, roughness: 0.16, clearcoat: 0.9, envMapIntensity: 1.1 })
+        );
+        appleMesh.scale.set(1.06, 0.94, 1.04);
+        const aStem = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.015, 0.018, 0.12, 12),
+          new THREE.MeshStandardMaterial({ color: 0x78350F, roughness: 0.6 })
+        );
+        aStem.position.set(0, 0.19, 0);
+        aStem.rotation.z = 0.2;
+        const aLeaf = new THREE.Mesh(new THREE.SphereGeometry(0.07, 18, 14), leafMat);
+        aLeaf.scale.set(1.3, 0.4, 0.7);
+        aLeaf.position.set(0.07, 0.21, 0);
+        aLeaf.rotation.z = 0.45;
+        appleGroup.add(appleMesh, aStem, aLeaf);
+        groceries.add(appleGroup);
+
+        const baguette = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.095, 0.44, 20, 32),
+          new THREE.MeshPhysicalMaterial({ color: 0xF59E0B, roughness: 0.42, clearcoat: 0.18 })
+        );
+        baguette.position.set(-0.20, 0.24, -0.06);
+        baguette.rotation.set(0.12, 0.15, 0.44);
+        groceries.add(baguette);
+
+        const milkGroup = new THREE.Group();
+        milkGroup.position.set(-0.08, 0.06, 0.10);
+        milkGroup.rotation.y = 0.22;
+        const milkMat = new THREE.MeshPhysicalMaterial({ color: 0xF8FAFC, roughness: 0.3, clearcoat: 0.35 });
+        const milkBlueMat = new THREE.MeshPhysicalMaterial({ color: 0x38BDF8, roughness: 0.28, clearcoat: 0.35 });
+        const mBody = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.36, 0.22), milkMat);
+        const mBand = new THREE.Mesh(new THREE.BoxGeometry(0.226, 0.13, 0.226), milkBlueMat);
+        mBand.position.y = -0.02;
+        const mTop = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.155, 0.11, 4), milkBlueMat);
+        mTop.rotation.y = Math.PI / 4;
+        mTop.position.y = 0.23;
+        milkGroup.add(mBody, mBand, mTop);
+        groceries.add(milkGroup);
+
+        const orangeMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.145, 32, 24),
+          new THREE.MeshPhysicalMaterial({ color: 0xFB923C, roughness: 0.28, clearcoat: 0.45 })
+        );
+        orangeMesh.position.set(0.26, -0.02, -0.10);
+        groceries.add(orangeMesh);
+
+        // ====================================================================
+        // PROP B: ULTRA-POLISHED 3D MINI CALCULATOR (DASHBOARD & SUMMARY!)
+        // ====================================================================
+        const calcGroup = new THREE.Group();
+        calcGroup.position.set(1.24, -0.22, 0.36);
+        calcGroup.rotation.set(-0.08, -0.28, -0.12);
+        this.scene.add(calcGroup);
+        this.rig.calc = calcGroup;
+
+        const makeRoundedRectShape = (w, h, r) => {
+          const s = new THREE.Shape();
+          s.moveTo(-w / 2 + r, -h / 2);
+          s.lineTo(w / 2 - r, -h / 2);
+          s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+          s.lineTo(w / 2, h / 2 - r);
+          s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
+          s.lineTo(-w / 2 + r, h / 2);
+          s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
+          s.lineTo(-w / 2, -h / 2 + r);
+          s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+          return s;
+        };
+
+        const calcBodyGeo = new THREE.ExtrudeGeometry(makeRoundedRectShape(0.68, 0.90, 0.16), {
+          depth: 0.14,
+          curveSegments: 24,
+          bevelEnabled: true,
+          bevelThickness: 0.05,
+          bevelSize: 0.045,
+          bevelSegments: 10
+        });
+        calcBodyGeo.center();
+        const calcBodyMat = new THREE.MeshPhysicalMaterial({
+          color: 0x243447,
+          roughness: 0.24,
+          metalness: 0.14,
+          clearcoat: 0.6,
+          clearcoatRoughness: 0.18,
+          envMapIntensity: 1.0
+        });
+        calcGroup.add(new THREE.Mesh(calcBodyGeo, calcBodyMat));
+
+        const lcdCanvas = document.createElement('canvas');
+        lcdCanvas.width = 256;
+        lcdCanvas.height = 112;
+        this.lcdCtx = lcdCanvas.getContext('2d');
+        this.lcdTex = new THREE.CanvasTexture(lcdCanvas);
+        this.lcdTex.colorSpace = THREE.SRGBColorSpace;
+        this._drawLCD('€', '#D1FAE5', '#065F46');
+
+        const lcdMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.54, 0.23),
+          new THREE.MeshBasicMaterial({ map: this.lcdTex })
+        );
+        lcdMesh.position.set(0, 0.24, 0.124);
+        calcGroup.add(lcdMesh);
+
+        this.rig.calcKeys = [];
+        const keyGeo = new THREE.ExtrudeGeometry(makeRoundedRectShape(0.115, 0.09, 0.03), {
+          depth: 0.036,
+          curveSegments: 12,
+          bevelEnabled: true,
+          bevelThickness: 0.014,
+          bevelSize: 0.012,
+          bevelSegments: 5
+        });
+        keyGeo.center();
+        const keyCols = [-0.18, 0, 0.18];
+        const keyRows = [0.01, -0.14, -0.29];
+        keyRows.forEach((ry, rIdx) => {
+          keyCols.forEach((cx, cIdx) => {
+            const isEquals = rIdx === 2 && cIdx === 2;
+            const isPeach = rIdx === 0 && cIdx === 0;
+            const color = isEquals ? 0x10B981 : (isPeach ? 0xFB7185 : 0x64748B);
+            const mat = new THREE.MeshPhysicalMaterial({
+              color,
+              roughness: 0.28,
+              clearcoat: 0.45,
+              emissive: 0x000000,
+              emissiveIntensity: 0
+            });
+            const k = new THREE.Mesh(keyGeo, mat);
+            k.position.set(cx, ry, 0.13);
+            k.userData.baseZ = 0.13;
+            calcGroup.add(k);
+            this.rig.calcKeys.push(k);
+          });
+        });
+
+        // ====================================================================
+        // 3D ANIMATED MOOD FX (Ultra-Smooth High-Poly Props)
+        // ====================================================================
+        const fxThink = new THREE.Group();
+        const bubbleMat = new THREE.MeshPhysicalMaterial({
+          color: 0xA7F3D0,
+          roughness: 0.14,
+          clearcoat: 0.9,
+          envMapIntensity: 1.0
+        });
+        const tb1 = new THREE.Mesh(new THREE.SphereGeometry(0.08, 28, 24), bubbleMat);
+        const tb2 = new THREE.Mesh(new THREE.SphereGeometry(0.115, 32, 26), bubbleMat);
+        const tb3 = new THREE.Mesh(new THREE.SphereGeometry(0.16, 36, 28), bubbleMat);
+        tb1.position.set(-1.32, 0.62, 0.25);
+        tb2.position.set(-1.50, 0.92, 0.22);
+        tb3.position.set(-1.26, 1.26, 0.20);
+        fxThink.add(tb1, tb2, tb3);
+        fxThink.visible = false;
+        this.scene.add(fxThink);
+        this.rig.fxThink = fxThink;
+        this.rig.thinkBubbles = [tb1, tb2, tb3];
+
+        const fxStars = new THREE.Group();
+        const starShape = new THREE.Shape();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? 0.16 : 0.06;
+          const a = (i / 8) * Math.PI * 2;
+          const sx = Math.cos(a) * r;
+          const sy = Math.sin(a) * r;
+          if (i === 0) starShape.moveTo(sx, sy);
+          else starShape.lineTo(sx, sy);
+        }
+        starShape.closePath();
+        const starGeo = new THREE.ExtrudeGeometry(starShape, {
+          depth: 0.04,
+          curveSegments: 16,
+          bevelEnabled: true,
+          bevelThickness: 0.02,
+          bevelSize: 0.016,
+          bevelSegments: 5
+        });
+        starGeo.center();
+        const starColors = [0xFBBF24, 0x34D399, 0xF472B6, 0x38BDF8];
+        this.rig.stars = [];
+        const starOffsets = [
+          [-1.36, 0.84, 0.35],
+          [ 1.08, 0.98, 0.24],
+          [-0.68, 1.32, 0.15],
+          [ 0.38, 1.28, 0.32]
+        ];
+        starOffsets.forEach((pos, idx) => {
+          const sm = new THREE.Mesh(
+            starGeo,
+            new THREE.MeshPhysicalMaterial({
+              color: starColors[idx],
+              roughness: 0.18,
+              metalness: 0.18,
+              clearcoat: 0.6,
+              emissive: starColors[idx],
+              emissiveIntensity: 0.24
+            })
+          );
+          sm.position.set(...pos);
+          sm.userData.basePos = pos;
+          fxStars.add(sm);
+          this.rig.stars.push(sm);
+        });
+        fxStars.visible = false;
+        this.scene.add(fxStars);
+        this.rig.fxStars = fxStars;
+
+        const coinCanvas = document.createElement('canvas');
+        coinCanvas.width = 256;
+        coinCanvas.height = 256;
+        const cctx = coinCanvas.getContext('2d');
+        cctx.fillStyle = '#FACC15';
+        cctx.fillRect(0, 0, 256, 256);
+        cctx.strokeStyle = '#D97706';
+        cctx.lineWidth = 18;
+        cctx.beginPath();
+        cctx.arc(128, 128, 104, 0, Math.PI * 2);
+        cctx.stroke();
+        cctx.fillStyle = '#92400E';
+        cctx.font = '800 132px Outfit, sans-serif';
+        cctx.textAlign = 'center';
+        cctx.textBaseline = 'middle';
+        cctx.fillText('€', 128, 136);
+        const coinTex = new THREE.CanvasTexture(coinCanvas);
+        coinTex.colorSpace = THREE.SRGBColorSpace;
+
+        const coinRimMat = new THREE.MeshPhysicalMaterial({ color: 0xF59E0B, metalness: 0.72, roughness: 0.20, clearcoat: 0.5 });
+        const coinFaceMat = new THREE.MeshPhysicalMaterial({ map: coinTex, metalness: 0.35, roughness: 0.24, clearcoat: 0.4 });
+        const coinMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.28, 0.28, 0.075, 48),
+          [coinRimMat, coinFaceMat, coinFaceMat]
+        );
+        coinMesh.rotation.x = Math.PI / 2;
+        coinMesh.visible = false;
+        this.scene.add(coinMesh);
+        this.rig.coin = coinMesh;
+
+        const dropSpline = new THREE.SplineCurve([
+          new THREE.Vector2(0.001, -0.15),
+          new THREE.Vector2(0.088, -0.115),
+          new THREE.Vector2(0.102, -0.02),
+          new THREE.Vector2(0.058,  0.09),
+          new THREE.Vector2(0.001,  0.20)
+        ]);
+        const sweatGeo = new THREE.LatheGeometry(dropSpline.getPoints(36), 44);
+        sweatGeo.computeVertexNormals();
+        const sweatMesh = new THREE.Mesh(
+          sweatGeo,
+          new THREE.MeshPhysicalMaterial({
+            color: 0x7DD3FC,
+            roughness: 0.06,
+            clearcoat: 1.0,
+            transparent: true,
+            opacity: 0.92
+          })
+        );
+        sweatMesh.position.set(0.52, 0.66, 0.74);
+        sweatMesh.visible = false;
+        this.scene.add(sweatMesh);
+        this.rig.sweat = sweatMesh;
+
+        const fxConfetti = new THREE.Group();
+        const confColors = [0xF59E0B, 0x10B981, 0xFB7185, 0x38BDF8, 0xA855F7, 0xFACC15];
+        this.rig.confetti = [];
+        const confGeo = new THREE.BoxGeometry(0.14, 0.22, 0.025);
+        for (let i = 0; i < 14; i++) {
+          const piece = new THREE.Mesh(
+            confGeo,
+            new THREE.MeshPhysicalMaterial({ color: confColors[i % confColors.length], roughness: 0.3, clearcoat: 0.35 })
+          );
+          const angle = (i / 14) * Math.PI * 2;
+          piece.userData = {
+            angle,
+            radius: 0.98 + (i % 3) * 0.32,
+            speed: 0.8 + (i % 4) * 0.22,
+            phase: i * 0.52
+          };
+          fxConfetti.add(piece);
+          this.rig.confetti.push(piece);
+        }
+        fxConfetti.visible = false;
+        this.scene.add(fxConfetti);
+        this.rig.fxConfetti = fxConfetti;
+      }
+
+      _drawLCD(symbol, bg, fg) {
+        const key = `${symbol}|${bg}|${fg}`;
+        if (this.lastLcdKey === key || !this.lcdCtx) return;
+        this.lastLcdKey = key;
+        const ctx = this.lcdCtx;
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 256, 112);
+        ctx.fillStyle = fg;
+        ctx.font = '800 64px Outfit, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(symbol, 128, 60);
+        if (this.lcdTex) this.lcdTex.needsUpdate = true;
+      }
+
+      mountTo(newHostEl) {
+        if (!newHostEl) return;
+        this.hostEl = newHostEl;
+        if (!this.ready || !this.renderer) {
+          this._renderFallbackSVG(newHostEl);
+          return;
+        }
+
+        // Clear any fallback SVG and attach live WebGL canvas
+        newHostEl.innerHTML = '';
+        newHostEl.appendChild(this.renderer.domElement);
+        newHostEl.dataset.mood = this.mood;
+        newHostEl.dataset.prop = this.prop;
+
+        if (this.resizeObserver) this.resizeObserver.disconnect();
+        this.resizeObserver = new ResizeObserver(() => this._syncSize());
+        this.resizeObserver.observe(newHostEl);
+        this._syncSize();
+      }
+
+      _syncSize() {
+        if (!this.hostEl || !this.renderer || !this.camera) return;
+        const rect = this.hostEl.getBoundingClientRect();
+        const w = Math.max(60, Math.round(rect.width));
+        const h = Math.max(60, Math.round(rect.height));
+        this.camera.aspect = w / h;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(w, h, false);
+      }
+
+      setProp(propName) {
+        this.prop = propName === 'cart' ? 'cart' : 'calc';
+        this.propChangedAt = this.clockTime;
+        if (this.prop === 'cart') {
+          // Prepare cart to roll smoothly in from the right!
+          this.pose.cartX = prefersReducedMotion() ? 1.24 : 2.65;
+        }
+        if (this.ready) this._applyPropVisibility();
+      }
+
+      _applyPropVisibility() {
+        const r = this.rig;
+        if (!r.cart || !r.calc) return;
+        const showCart = this.prop === 'cart';
+        r.cart.visible = showCart;
+        r.calc.visible = !showCart;
+        if (this.hostEl) this.hostEl.dataset.prop = this.prop;
+      }
+
+      triggerPlayfulSpin() {
+        if (!prefersReducedMotion()) {
+          this.spinBoost = Math.PI * 2;
+        }
+      }
+
+      setMood(newMood) {
+        this.mood = newMood;
+        this.moodEnteredAt = this.clockTime;
+        if (this.hostEl) {
+          this.hostEl.dataset.mood = newMood;
+        }
+        if (this.ready) this._applyMoodVisibility(newMood);
+      }
+
+      _applyMoodVisibility(m) {
+        const r = this.rig;
+        const isHappyEyes = m === 'happy' || m === 'celebrating' || m === 'recovering' || m === 'greeting';
+        const isSurprised = m === 'surprised';
+
+        r.eyesNormal.visible = !isHappyEyes && !isSurprised;
+        r.eyesHappy.visible = isHappyEyes;
+        r.eyesSurprised.visible = isSurprised;
+
+        r.mouthSmile.visible = m === 'idle' || m === 'calculating' || m === 'recovering';
+        r.mouthOpen.visible = m === 'happy' || m === 'celebrating' || m === 'greeting';
+        r.mouthO.visible = isSurprised;
+        r.mouthThink.visible = m === 'thinking';
+
+        r.browL.visible = m === 'thinking' || isSurprised;
+        r.browR.visible = m === 'thinking' || isSurprised;
+        if (m === 'thinking') {
+          r.browL.rotation.z = Math.PI / 2 - 0.18;
+          r.browR.rotation.z = Math.PI / 2 - 0.14;
+          r.browL.position.y = 0.27;
+          r.browR.position.y = 0.31;
+        } else if (isSurprised) {
+          r.browL.rotation.z = Math.PI / 2 + 0.22;
+          r.browR.rotation.z = Math.PI / 2 - 0.22;
+          r.browL.position.y = 0.34;
+          r.browR.position.y = 0.34;
+        }
+
+        r.fxThink.visible = m === 'thinking';
+        r.fxStars.visible = m === 'happy' || m === 'celebrating' || m === 'greeting';
+        r.fxConfetti.visible = m === 'celebrating';
+        r.sweat.visible = isSurprised;
+        r.coin.visible = m === 'recovering';
+
+        // Update 3D Calculator LCD screen to match mood
+        if (m === 'thinking') this._drawLCD('?', '#FEF3C7', '#92400E');
+        else if (m === 'calculating') this._drawLCD('12,5', '#D1FAE5', '#047857');
+        else if (m === 'happy') this._drawLCD('✓', '#D1FAE5', '#047857');
+        else if (m === 'surprised') this._drawLCD('!', '#FEE2E2', '#DC2626');
+        else if (m === 'celebrating' || m === 'greeting') this._drawLCD('★', '#A7F3D0', '#047857');
+        else if (m === 'recovering') this._drawLCD('+€', '#D1FAE5', '#047857');
+        else this._drawLCD('€', '#D1FAE5', '#065F46');
+      }
+
+      _bindGlobalEvents() {
+        window.addEventListener('pointermove', (e) => {
+          this.pointerX = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+          this.pointerY = -(e.clientY / Math.max(1, window.innerHeight)) * 2 + 1;
+        }, { passive: true });
+      }
+
+      _loop = (now) => {
+        this.rafId = requestAnimationFrame(this._loop);
+        if (document.hidden || !this.ready) return;
+
+        const dt = Math.min(0.05, (now - this.lastFrameTime) / 1000);
+        this.lastFrameTime = now;
+        const reduced = prefersReducedMotion();
+        if (!reduced) {
+          this.clockTime += dt;
+        }
+
+        const t = this.clockTime;
+        const mt = Math.max(0, t - this.moodEnteredAt);
+        const r = this.rig;
+        const m = this.mood;
+
+        // Smooth subtle interactive look tracking
+        this.smoothLookX += (this.pointerX * 0.20 - this.smoothLookX) * 0.08;
+        this.smoothLookY += (this.pointerY * 0.10 - this.smoothLookY) * 0.08;
+
+        // Baseline neutral targets
+        let posY = -0.04;
+        let scaleX = 1, scaleY = 1, scaleZ = 1;
+        let rotX = -this.smoothLookY * 0.55;
+        let rotY = this.smoothLookX * 0.85;
+        let rotZ = 0;
+
+        let armLZ = 0, armLX = 0;
+        let armRZ = 0, armRX = 0;
+        let calcX = 1.24, calcY = -0.22 + Math.sin(t * 2.1) * 0.06, calcRZ = -0.12 + Math.sin(t * 1.6) * 0.04;
+        let targetCartX = 1.24, targetCartY = -0.34, targetCartTiltZ = 0;
+
+        // Reset calculator key glow
+        r.calcKeys.forEach(k => {
+          k.position.z = k.userData.baseZ;
+          k.material.emissiveIntensity = 0;
+        });
+
+        // --- MOOD CHOREOGRAPHY ---
+        if (m === 'greeting') {
+          const pop = Math.min(1, mt / 0.58);
+          const elastic = pop === 1 ? 1 : 1 - Math.pow(2, -10 * pop) * Math.cos(pop * Math.PI * 2.1);
+          scaleX = scaleY = scaleZ = 0.62 + elastic * 0.38;
+          posY = -0.04 + Math.abs(Math.sin(mt * 5.0)) * 0.15;
+          rotY = Math.sin(mt * 2.8) * 0.25;
+          rotZ = Math.sin(mt * 4.2) * 0.06;
+          armLZ = -2.15 + Math.sin(mt * 13.5) * 0.46;
+          armLX = -0.32;
+          armRZ = this.prop === 'cart' ? 0.58 : 0.45 + Math.sin(mt * 6) * 0.14;
+          targetCartTiltZ = Math.sin(mt * 5.0) * 0.035;
+        } else if (m === 'idle') {
+          const breathe = Math.sin(t * 2.3);
+          posY = -0.04 + breathe * 0.045;
+          scaleX = 1 + breathe * 0.018;
+          scaleY = 1 - breathe * 0.015;
+          armLZ = Math.sin(t * 2.0) * 0.08;
+          armRZ = this.prop === 'cart' ? 0.48 + breathe * 0.05 : -Math.sin(t * 2.0) * 0.08;
+        } else if (m === 'thinking') {
+          posY = -0.02 + Math.sin(t * 2.2) * 0.035;
+          rotZ = 0.11 + Math.sin(t * 1.7) * 0.045;
+          rotY = -0.18 + this.smoothLookX * 0.35;
+          armLZ = -1.45;
+          armLX = -0.85;
+          armRZ = this.prop === 'cart' ? 0.48 : 0;
+          calcRZ = -0.22 + Math.sin(t * 2.4) * 0.06;
+          r.thinkBubbles.forEach((b, idx) => {
+            const p = Math.sin(t * 3.4 - idx * 0.65);
+            b.position.y = [0.62, 0.92, 1.26][idx] + p * 0.07;
+            b.scale.setScalar(0.85 + (p + 1) * 0.14);
+          });
+        } else if (m === 'calculating') {
+          rotY = 0.24;
+          rotZ = -0.08 + Math.sin(t * 22) * 0.03;
+          posY = -0.04 + Math.abs(Math.sin(t * 16)) * 0.05;
+          armRZ = 0.72 + Math.sin(t * 28) * 0.42;
+          armRX = -0.62;
+          calcX = 1.18 + Math.sin(t * 32) * 0.025;
+          calcY = -0.20 + Math.cos(t * 32) * 0.025;
+          const activeKey = Math.floor(t * 14) % r.calcKeys.length;
+          const k = r.calcKeys[activeKey];
+          if (k) {
+            k.position.z = k.userData.baseZ - 0.032;
+            k.material.emissive.setHex(0x34D399);
+            k.material.emissiveIntensity = 0.78;
+          }
+          const lcdCycle = ['12,5', '4,80', '0,95', '= €'][Math.floor(t * 8) % 4];
+          this._drawLCD(lcdCycle, '#D1FAE5', '#047857');
+        } else if (m === 'happy') {
+          const hop = Math.abs(Math.sin(mt * 7.0));
+          posY = -0.04 + hop * 0.27;
+          const squash = hop < 0.15 ? 0.065 : -hop * 0.04;
+          scaleX = 1 + squash;
+          scaleY = 1 - squash;
+          rotZ = Math.sin(mt * 6.5) * 0.075;
+          armLZ = -1.85 + Math.sin(mt * 12) * 0.25;
+          armRZ = 1.65 - Math.sin(mt * 12) * 0.25;
+          calcY = -0.14 + hop * 0.2;
+          targetCartY = -0.34 + hop * 0.08;
+        } else if (m === 'surprised') {
+          const jolt = Math.exp(-mt * 4.5) * Math.sin(mt * 22);
+          posY = -0.02 + Math.abs(jolt) * 0.24;
+          rotZ = jolt * 0.17 + Math.sin(t * 4) * 0.03;
+          scaleY = 1 + Math.abs(jolt) * 0.08;
+          scaleX = 1 - Math.abs(jolt) * 0.04;
+          armLZ = -1.15;
+          armRZ = 1.05;
+          calcRZ = -0.28 + Math.sin(t * 8) * 0.07;
+          const dropPhase = (t * 0.9) % 1;
+          r.sweat.position.y = 0.78 - dropPhase * 0.42;
+          r.sweat.scale.setScalar(Math.sin(dropPhase * Math.PI) * 1.15);
+        } else if (m === 'celebrating') {
+          const jump = Math.abs(Math.sin(t * 5.8));
+          posY = -0.04 + jump * 0.34;
+          rotY = Math.sin(t * 3.1) * 0.35;
+          rotZ = Math.sin(t * 5.8) * 0.09;
+          scaleX = 1 - jump * 0.04;
+          scaleY = 1 + jump * 0.06;
+          armLZ = -2.1 + Math.sin(t * 14) * 0.42;
+          armRZ = 1.95 - Math.sin(t * 14) * 0.42;
+          calcY = -0.10 + jump * 0.26;
+          calcRZ = -0.05 + Math.sin(t * 5.8) * 0.22;
+          targetCartY = -0.34 + jump * 0.11;
+          targetCartTiltZ = Math.sin(t * 5.8) * 0.07;
+
+          r.confetti.forEach(piece => {
+            const u = piece.userData;
+            const cycle = (t * u.speed + u.phase) % 1.6;
+            const norm = cycle / 1.6;
+            piece.position.x = Math.cos(u.angle + t * 0.8) * (u.radius * (0.45 + norm * 0.75));
+            piece.position.y = -0.2 + norm * 2.1 - norm * norm * 0.85;
+            piece.position.z = Math.sin(u.angle + t * 0.8) * 0.65;
+            piece.rotation.set(t * 5 + u.phase, t * 4, t * 3);
+            piece.scale.setScalar(Math.max(0.01, Math.sin(norm * Math.PI)));
+          });
+        } else if (m === 'recovering') {
+          const p = Math.min(1, mt / 1.1);
+          const hop = Math.sin(p * Math.PI);
+          posY = -0.04 + hop * 0.24;
+          scaleX = 1 - hop * 0.04;
+          scaleY = 1 + hop * 0.06;
+          armLZ = -1.65;
+          armRZ = 1.35;
+
+          const coinT = Math.min(1, mt / 0.95);
+          r.coin.position.x = 1.35 * (1 - coinT) - 0.25 * coinT;
+          r.coin.position.y = 0.25 + Math.sin(coinT * Math.PI) * 1.15 - coinT * 0.35;
+          r.coin.position.z = 0.68;
+          r.coin.rotation.y = mt * 9.5;
+          r.coin.scale.setScalar(Math.max(0.01, Math.sin(coinT * Math.PI) * 1.15));
+        }
+
+        // Playful tap spin boost decays smoothly
+        if (this.spinBoost > 0.005) {
+          const stepSpin = this.spinBoost * Math.min(1, dt * 7.5);
+          this.spinBoost -= stepSpin;
+          rotY += this.spinBoost;
+        } else {
+          this.spinBoost = 0;
+        }
+
+        // Smooth exponential pose blending (no jerky snaps between states!)
+        const blend = reduced ? 1 : 1 - Math.exp(-13 * dt);
+        const lerp = (cur, target) => cur + (target - cur) * blend;
+        const prevCartX = this.pose.cartX;
+
+        this.pose.posY = lerp(this.pose.posY, posY);
+        this.pose.scaleX = lerp(this.pose.scaleX, scaleX);
+        this.pose.scaleY = lerp(this.pose.scaleY, scaleY);
+        this.pose.scaleZ = lerp(this.pose.scaleZ, scaleZ);
+        this.pose.rotX = lerp(this.pose.rotX, rotX);
+        this.pose.rotY = lerp(this.pose.rotY, rotY);
+        this.pose.rotZ = lerp(this.pose.rotZ, rotZ);
+        this.pose.armLZ = lerp(this.pose.armLZ, armLZ);
+        this.pose.armLX = lerp(this.pose.armLX, armLX);
+        this.pose.armRZ = lerp(this.pose.armRZ, armRZ);
+        this.pose.armRX = lerp(this.pose.armRX, armRX);
+        this.pose.calcX = lerp(this.pose.calcX, calcX);
+        this.pose.calcY = lerp(this.pose.calcY, calcY);
+        this.pose.calcRZ = lerp(this.pose.calcRZ, calcRZ);
+
+        const cartBlend = reduced ? 1 : 1 - Math.exp(-5.2 * dt);
+        this.pose.cartX += (targetCartX - this.pose.cartX) * cartBlend;
+        this.pose.cartY = lerp(this.pose.cartY, targetCartY);
+        this.pose.cartTiltZ = lerp(this.pose.cartTiltZ, targetCartTiltZ);
+
+        // Spin cart wheels proportionally to horizontal roll distance!
+        const cartDx = this.pose.cartX - prevCartX;
+        if (r.cart.visible) {
+          r.cart.position.set(this.pose.cartX, this.pose.cartY, 0.24);
+          r.cart.rotation.z = this.pose.cartTiltZ;
+          r.cartWheels.forEach(w => {
+            w.rotation.z -= cartDx * 6.5;
+          });
+          // Subtle lively bounce on the mini groceries inside the cart
+          const itemBob = Math.sin(t * 3.1) * 0.018 + Math.abs(cartDx) * 1.4;
+          r.cartItems.position.y = itemBob;
+        }
+
+        // Natural eye blinking
+        if (r.eyesNormal.visible) {
+          const blinkCycle = t % 4.4;
+          const blinkScaleY = (blinkCycle > 4.22 && blinkCycle < 4.36)
+            ? Math.max(0.08, Math.abs(Math.cos(((blinkCycle - 4.22) / 0.14) * Math.PI)))
+            : 1;
+          r.eyeL.scale.y = blinkScaleY;
+          r.eyeR.scale.y = blinkScaleY;
+        }
+
+        // Subtle ear & sprout spring wiggle
+        const earWig = Math.sin(t * 3.1) * 0.065;
+        r.earLeft.rotation.z = 0.36 + earWig;
+        r.earRight.rotation.z = -0.36 - earWig;
+        r.sprout.rotation.z = Math.sin(t * 3.6 - 0.5) * 0.14 - this.pose.rotZ * 1.4;
+
+        // 3D Sparkle Stars
+        if (r.fxStars.visible) {
+          r.stars.forEach((s, idx) => {
+            const p = s.userData.basePos;
+            const pulse = 0.65 + (Math.sin(t * 5.2 + idx * 1.3) + 1) * 0.32;
+            s.scale.setScalar(pulse);
+            s.rotation.y = t * 2.4 + idx;
+            s.rotation.z = Math.sin(t * 2.5 + idx) * 0.35;
+            s.position.y = p[1] + Math.sin(t * 3.2 + idx) * 0.09;
+          });
+        }
+
+        // Apply blended transforms to rig
+        r.root.position.y = this.pose.posY;
+        r.root.scale.set(this.pose.scaleX, this.pose.scaleY, this.pose.scaleZ);
+        r.root.rotation.set(this.pose.rotX, this.pose.rotY, this.pose.rotZ);
+
+        r.armLeft.rotation.z = this.pose.armLZ;
+        r.armLeft.rotation.x = this.pose.armLX;
+        r.armRight.rotation.z = this.pose.armRZ;
+        r.armRight.rotation.x = this.pose.armRX;
+
+        r.calc.position.set(this.pose.calcX, this.pose.calcY, 0.36);
+        r.calc.rotation.z = this.pose.calcRZ;
+
+        const heightLift = Math.max(0, this.pose.posY + 0.04);
+        const sScale = Math.max(0.68, 1 - heightLift * 0.65);
+        r.shadow.scale.set(sScale, sScale, 1);
+
+        this.renderer.render(this.scene, this.camera);
+      };
+    }
+
+    const cestita3D = new Cestita3DEngine();
+
+    /* ==========================================================================
+       3. LIGHTWEIGHT PARTICLE & CONFETTI CANVAS FX ENGINE
+       ========================================================================== */
+    const ParticleFX = (() => {
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let rafId = null;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(window.innerWidth * dpr);
+        canvas.height = Math.round(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      function startLoop() {
+        if (rafId) return;
+        let last = performance.now();
+        function frame(now) {
+          const dt = Math.min(0.05, (now - last) / 1000);
+          last = now;
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          particles = particles.filter(p => p.life < p.maxLife);
+          for (const p of particles) {
+            p.life += dt;
+            p.vy += p.gravity * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vrot * dt;
+
+            const alpha = Math.max(0, 1 - Math.pow(p.life / p.maxLife, 1.8));
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+
+            if (p.kind === 'coin') {
+              ctx.fillStyle = '#FACC15';
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = '#D97706';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+              ctx.fillStyle = '#92400E';
+              ctx.font = `800 ${Math.round(p.size * 1.2)}px Outfit, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('€', 0, 1);
+            } else if (p.kind === 'dot') {
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+            }
+            ctx.restore();
+          }
+
+          if (particles.length > 0) {
+            rafId = requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            rafId = null;
+          }
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function burstFromElement(el, { kind = 'dot', count = 14, colors = ['#10B981', '#34D399', '#FBBF24'] } = {}) {
+        if (prefersReducedMotion() || !el) return;
+        const rect = el.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+          const speed = 90 + Math.random() * 170;
+          particles.push({
+            kind,
+            x: cx + (Math.random() - 0.5) * 34,
+            y: cy + (Math.random() - 0.5) * 14,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 40,
+            gravity: kind === 'coin' ? 280 : 340,
+            size: kind === 'coin' ? 8 + Math.random() * 3 : 4 + Math.random() * 4,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 8,
+            life: 0,
+            maxLife: 0.75 + Math.random() * 0.45
+          });
+        }
+        startLoop();
+      }
+
+      function confettiShower() {
+        if (prefersReducedMotion()) return;
+        const colors = ['#10B981', '#F59E0B', '#FB7185', '#38BDF8', '#34D399', '#A855F7'];
+        const w = window.innerWidth;
+        for (let i = 0; i < 65; i++) {
+          particles.push({
+            kind: 'ribbon',
+            x: Math.random() * w,
+            y: -20 - Math.random() * 180,
+            vx: (Math.random() - 0.5) * 110,
+            vy: 140 + Math.random() * 170,
+            gravity: 160,
+            size: 8 + Math.random() * 6,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 10,
+            life: 0,
+            maxLife: 2.0 + Math.random() * 1.1
+          });
+        }
+        startLoop();
+      }
+
+      return { burstFromElement, confettiShower };
+    })();
+
+    /* ==========================================================================
+       4. SMOOTH NUMBER COUNTING ENGINE (RAF + ZERO FLOATING-POINT DRIFT)
+       ========================================================================== */
+    const CountAnimator = (() => {
+      const active = new Map();
+      const currentValues = new Map();
+
+      function animate(el, targetVal, formatter, duration = 540) {
+        if (!el) return;
+        if (active.has(el)) {
+          cancelAnimationFrame(active.get(el));
+          active.delete(el);
+        }
+
+        const hasPrior = currentValues.has(el);
+        const startVal = hasPrior ? currentValues.get(el) : targetVal;
+
+        if (!hasPrior || startVal === targetVal || prefersReducedMotion() || duration <= 0) {
+          currentValues.set(el, targetVal);
+          el.textContent = formatter(targetVal);
+          return;
+        }
+
+        const startTime = performance.now();
+        const diff = targetVal - startVal;
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / duration);
+          const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          const current = startVal + diff * eased;
+
+          currentValues.set(el, current);
+          el.textContent = formatter(current);
+
+          if (progress < 1) {
+            active.set(el, requestAnimationFrame(step));
+          } else {
+            currentValues.set(el, targetVal);
+            el.textContent = formatter(targetVal);
+            active.delete(el);
+          }
+        }
+
+        active.set(el, requestAnimationFrame(step));
+      }
+
+      function setImmediate(el, value, formatter) {
+        if (!el) return;
+        if (active.has(el)) {
+          cancelAnimationFrame(active.get(el));
+          active.delete(el);
+        }
+        currentValues.set(el, value);
+        el.textContent = formatter(value);
+      }
+
+      return { animate, setImmediate };
+    })();
+
+    /* ==========================================================================
+       5. APPLICATION STATE & PERSISTENCE
+       ========================================================================== */
+    function createDefaultState() {
+      return {
+        version: 2,
+        status: 'setup', // 'setup' | 'active' | 'completed'
+        budgetCents: 0,  // Unified budget (monthly budget + optional Cheque Ahorro)
+        items: [],
+        totalSpentCents: 0,
+        undoStack: [],
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function computeTotalSpent(items) {
+      return items.reduce((acc, item) => acc + item.totalCents, 0);
+    }
+
+    function computeTotalUnits(items) {
+      return items.reduce((acc, item) => acc + item.quantity, 0);
+    }
+
+    function sanitizeLoadedState(raw) {
+      if (!raw || typeof raw !== 'object') return createDefaultState();
+
+      const validStatuses = ['setup', 'active', 'completed'];
+      const status = validStatuses.includes(raw.status) ? raw.status : 'setup';
+      const budgetCents = Number.isInteger(raw.budgetCents) && raw.budgetCents > 0 ? raw.budgetCents : 0;
+
+      if (status !== 'setup' && budgetCents <= 0) {
+        return createDefaultState();
+      }
+
+      const items = Array.isArray(raw.items)
+        ? raw.items
+            .filter(it =>
+              it &&
+              typeof it.id === 'string' &&
+              Number.isInteger(it.unitPriceCents) && it.unitPriceCents > 0 &&
+              Number.isInteger(it.quantity) && it.quantity >= 1
+            )
+            .map(it => ({
+              id: it.id,
+              name: typeof it.name === 'string' && it.name.trim() ? it.name.trim() : 'Producto sin nombre',
+              isUnnamed: !(typeof it.name === 'string' && it.name.trim()) || Boolean(it.isUnnamed),
+              unitPriceCents: it.unitPriceCents,
+              quantity: it.quantity,
+              totalCents: it.unitPriceCents * it.quantity,
+              createdAt: it.createdAt || new Date().toISOString()
+            }))
+        : [];
+
+      const undoStack = Array.isArray(raw.undoStack) ? raw.undoStack.slice(-MAX_UNDO_HISTORY) : [];
+
+      return {
+        version: 2,
+        status,
+        budgetCents,
+        items,
+        totalSpentCents: computeTotalSpent(items),
+        undoStack,
+        updatedAt: raw.updatedAt || new Date().toISOString()
+      };
+    }
+
+    let state = sanitizeLoadedState(Storage.load());
+
+    function persistState() {
+      state.totalSpentCents = computeTotalSpent(state.items);
+      state.updatedAt = new Date().toISOString();
+      Storage.save(state);
+    }
+
+    function pushUndo(entry) {
+      state.undoStack.push(entry);
+      if (state.undoStack.length > MAX_UNDO_HISTORY) {
+        state.undoStack.shift();
+      }
+    }
+
+    /* ==========================================================================
+       6. DOM REFERENCES
+       ========================================================================== */
+    const dom = {
+      screens: {
+        welcome: document.getElementById('screen-welcome'),
+        dashboard: document.getElementById('screen-dashboard'),
+        summary: document.getElementById('screen-summary')
+      },
+      // Welcome
+      welcomeMascotSlot: document.getElementById('welcome-mascot-slot'),
+      welcomeSpeech: document.getElementById('welcome-speech'),
+      welcomeForm: document.getElementById('welcome-form'),
+      welcomeBudgetWrap: document.getElementById('welcome-budget-wrap'),
+      welcomeBudgetInput: document.getElementById('welcome-budget-input'),
+      welcomeBudgetError: document.getElementById('welcome-budget-error'),
+      welcomeChequeWrap: document.getElementById('welcome-cheque-wrap'),
+      welcomeChequeInput: document.getElementById('welcome-cheque-input'),
+      welcomeChequeError: document.getElementById('welcome-cheque-error'),
+      welcomeTotalPreview: document.getElementById('welcome-total-preview'),
+      welcomeTotalValue: document.getElementById('welcome-total-value'),
+      welcomeStartBtn: document.getElementById('welcome-start-btn'),
+
+      // Header & Options Menu
+      headerMascotSlot: document.getElementById('header-mascot-slot'),
+      headerSpeechPill: document.getElementById('header-speech-pill'),
+      headerSpeechText: document.getElementById('header-speech-text'),
+      optionsTrigger: document.getElementById('options-trigger'),
+      optionsMenu: document.getElementById('options-menu'),
+      menuEditBudget: document.getElementById('menu-edit-budget'),
+      menuUndo: document.getElementById('menu-undo'),
+      menuUndoDesc: document.getElementById('menu-undo-desc'),
+      menuFinishShop: document.getElementById('menu-finish-shop'),
+      menuClearItems: document.getElementById('menu-clear-items'),
+      menuNewShop: document.getElementById('menu-new-shop'),
+
+      // Summary & Progress
+      summaryCard: document.getElementById('summary-card'),
+      heroBalanceLabel: document.getElementById('hero-balance-label'),
+      budgetStatusText: document.getElementById('budget-status-text'),
+      valRemaining: document.getElementById('val-remaining'),
+      balanceDelta: document.getElementById('balance-delta'),
+      valBudget: document.getElementById('val-budget'),
+      valSpent: document.getElementById('val-spent'),
+      valPercent: document.getElementById('val-percent'),
+      progressbar: document.getElementById('budget-progressbar'),
+      progressFill: document.getElementById('progress-fill'),
+      progressOverflow: document.getElementById('progress-overflow'),
+      progressLimitNotch: document.getElementById('progress-limit-notch'),
+      overbudgetBanner: document.getElementById('overbudget-banner'),
+      overbudgetText: document.getElementById('overbudget-text'),
+
+      // Calculator
+      productForm: document.getElementById('product-form'),
+      prodName: document.getElementById('prod-name'),
+      prodPrice: document.getElementById('prod-price'),
+      prodPriceShell: document.getElementById('prod-price-shell'),
+      prodUnits: document.getElementById('prod-units'),
+      prodUnitsShell: document.getElementById('prod-units-shell'),
+      prodFormError: document.getElementById('prod-form-error'),
+      calcPreview: document.getElementById('calc-preview'),
+      calcPreviewFormula: document.getElementById('calc-preview-formula'),
+      calcPreviewTotal: document.getElementById('calc-preview-total'),
+      btnAddProduct: document.getElementById('btn-add-product'),
+
+      // History
+      historyCountPill: document.getElementById('history-count-pill'),
+      historyEmpty: document.getElementById('history-empty'),
+      historyList: document.getElementById('history-list'),
+
+      // Completion Summary Screen
+      summaryMascotSlot: document.getElementById('summary-mascot-slot'),
+      summaryTitle: document.getElementById('summary-title'),
+      summarySubtitle: document.getElementById('summary-subtitle'),
+      summaryHeroBox: document.getElementById('summary-hero-box'),
+      summaryHeroLabel: document.getElementById('summary-hero-label'),
+      summaryHeroValue: document.getElementById('summary-hero-value'),
+      summaryBudget: document.getElementById('summary-budget'),
+      summarySpent: document.getElementById('summary-spent'),
+      summaryItemsCount: document.getElementById('summary-items-count'),
+      summaryUnitsCount: document.getElementById('summary-units-count'),
+      summaryPercent: document.getElementById('summary-percent'),
+      btnSummaryNewShop: document.getElementById('btn-summary-new-shop'),
+      btnSummaryReopen: document.getElementById('btn-summary-reopen'),
+
+      // Modals & Toast
+      modalEditBudget: document.getElementById('modal-edit-budget'),
+      editBudgetForm: document.getElementById('edit-budget-form'),
+      editBudgetWrap: document.getElementById('edit-budget-wrap'),
+      editBudgetInput: document.getElementById('edit-budget-input'),
+      editBudgetError: document.getElementById('edit-budget-error'),
+      editBudgetCancel: document.getElementById('edit-budget-cancel'),
+
+      modalConfirm: document.getElementById('modal-confirm'),
+      modalConfirmTitle: document.getElementById('modal-confirm-title'),
+      modalConfirmBody: document.getElementById('modal-confirm-body'),
+      modalConfirmCancel: document.getElementById('modal-confirm-cancel'),
+      modalConfirmOk: document.getElementById('modal-confirm-ok'),
+
+      toastRegion: document.getElementById('toast-region'),
+      toastPill: document.getElementById('toast-pill'),
+      toastText: document.getElementById('toast-text')
+    };
+
+    /* ==========================================================================
+       7. MASCOT CHOREOGRAPHY & FEEDBACK CONTROLLER
+       ========================================================================== */
+    let moodTimers = [];
+    let welcomeGreetingTimer = null;
+    let speechTimeout = null;
+    let toastTimer = null;
+
+    function clearMoodTimers() {
+      moodTimers.forEach(t => clearTimeout(t));
+      moodTimers = [];
+    }
+
+    function setWelcomeSpeech(text) {
+      if (dom.welcomeSpeech.textContent === text) return;
+      dom.welcomeSpeech.classList.add('is-swapping');
+      setTimeout(() => {
+        dom.welcomeSpeech.textContent = text;
+        dom.welcomeSpeech.classList.remove('is-swapping');
+      }, 150);
+    }
+
+    function setHeaderSpeech(message, tone = 'neutral') {
+      if (speechTimeout) clearTimeout(speechTimeout);
+      dom.headerSpeechText.classList.add('is-updating');
+      dom.headerSpeechPill.classList.remove('is-warning', 'is-danger', 'is-positive', 'is-popping');
+      if (tone === 'warning') dom.headerSpeechPill.classList.add('is-warning');
+      if (tone === 'danger') dom.headerSpeechPill.classList.add('is-danger');
+      if (tone === 'positive') dom.headerSpeechPill.classList.add('is-positive');
+
+      speechTimeout = setTimeout(() => {
+        dom.headerSpeechText.textContent = message;
+        dom.headerSpeechText.classList.remove('is-updating');
+        void dom.headerSpeechPill.offsetWidth;
+        dom.headerSpeechPill.classList.add('is-popping');
+      }, 110);
+    }
+
+    function showToast(message, tone = 'success') {
+      if (toastTimer) clearTimeout(toastTimer);
+      dom.toastPill.classList.remove('is-warning', 'is-danger');
+      if (tone === 'warning') dom.toastPill.classList.add('is-warning');
+      if (tone === 'danger') dom.toastPill.classList.add('is-danger');
+      dom.toastText.textContent = message;
+      dom.toastRegion.classList.add('is-visible');
+
+      toastTimer = setTimeout(() => {
+        dom.toastRegion.classList.remove('is-visible');
+      }, 1950);
+    }
+
+    function getBudgetMetrics() {
+      const budget = state.budgetCents;
+      const spent = state.totalSpentCents;
+      const remaining = budget - spent;
+      const percent = budget > 0 ? (spent / budget) * 100 : 0;
+
+      let zone = 'green';
+      let statusLabel = 'Bajo control';
+      if (spent > budget) {
+        zone = 'red';
+        statusLabel = 'Presupuesto superado';
+      } else if (percent >= 85) {
+        zone = 'orange';
+        statusLabel = 'Cerca del límite';
+      } else if (percent >= 65) {
+        zone = 'yellow';
+        statusLabel = 'Uso avanzado';
+      }
+
+      return { budget, spent, remaining, percent, zone, statusLabel };
+    }
+
+    function getIdleSpeechForZone(metrics) {
+      if (state.items.length === 0) {
+        return { text: '¡Todo listo! Añade tu primer producto.', tone: 'neutral' };
+      }
+      if (metrics.zone === 'red') {
+        return { text: 'Hemos superado el límite, pero puedes ajustarlo.', tone: 'danger' };
+      }
+      if (metrics.zone === 'orange') {
+        return { text: '¡Cuidado! Nos estamos acercando al límite.', tone: 'warning' };
+      }
+      if (metrics.zone === 'yellow') {
+        return { text: 'Llevamos más de la mitad del presupuesto.', tone: 'neutral' };
+      }
+      return { text: '¡Vamos muy bien con la compra!', tone: 'positive' };
+    }
+
+    const happyAddMessages = [
+      '¡Producto añadido! He actualizado tus cuentas.',
+      '¡Apuntado! Vamos muy bien.',
+      '¡Listo! Cuentas actualizadas al céntimo.'
+    ];
+    let happyMsgIdx = 0;
+
+    function playAddItemChoreography() {
+      clearMoodTimers();
+      const metrics = getBudgetMetrics();
+
+      cestita3D.setMood('calculating');
+      setHeaderSpeech('Calculando tus cuentas...', 'neutral');
+
+      const t1 = setTimeout(() => {
+        if (metrics.zone === 'red') {
+          cestita3D.setMood('surprised');
+          setHeaderSpeech('¡Vaya! Hemos superado el presupuesto.', 'danger');
+        } else if (metrics.zone === 'orange') {
+          cestita3D.setMood('happy');
+          setHeaderSpeech('¡Cuidado! Nos estamos acercando al límite.', 'warning');
+        } else {
+          const msg = happyAddMessages[happyMsgIdx % happyAddMessages.length];
+          happyMsgIdx++;
+          cestita3D.setMood('happy');
+          setHeaderSpeech(msg, 'positive');
+        }
+      }, prefersReducedMotion() ? 20 : 520);
+
+      const t2 = setTimeout(() => {
+        cestita3D.setMood('idle');
+      }, 2400);
+
+      moodTimers.push(t1, t2);
+    }
+
+    function playRecoverMoneyChoreography(refundCents, wasOverBudget) {
+      clearMoodTimers();
+      const metrics = getBudgetMetrics();
+
+      cestita3D.setMood('recovering');
+      ParticleFX.burstFromElement(dom.valRemaining, { kind: 'coin', count: 7 });
+
+      if (wasOverBudget && metrics.remaining >= 0) {
+        setHeaderSpeech('¡Genial! Volvemos dentro del presupuesto.', 'positive');
+      } else {
+        setHeaderSpeech(`¡Dinero recuperado! +${formatEuros(refundCents)} disponibles.`, 'positive');
+      }
+
+      moodTimers.push(setTimeout(() => cestita3D.setMood('idle'), 1850));
+    }
+
+    /* ==========================================================================
+       8. SCREEN ROUTING & RENDERING
+       ========================================================================== */
+    let currentScreenKey = null;
+
+    function switchScreen(targetKey) {
+      if (currentScreenKey === targetKey) return;
+      currentScreenKey = targetKey;
+
+      Object.entries(dom.screens).forEach(([key, el]) => {
+        if (key === targetKey) {
+          el.classList.add('is-active');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => el.classList.add('is-visible'));
+          });
+        } else {
+          el.classList.remove('is-visible', 'is-active');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+
+    function showDeltaAnimation(deltaCents) {
+      if (!deltaCents) return;
+      const el = dom.balanceDelta;
+      el.classList.remove('is-deduct', 'is-refund');
+      void el.offsetWidth;
+
+      if (deltaCents < 0) {
+        el.textContent = `−${formatEuros(Math.abs(deltaCents))}`;
+        el.classList.add('is-deduct');
+      } else {
+        el.textContent = `+${formatEuros(deltaCents)}`;
+        el.classList.add('is-refund');
+      }
+
+      // Subtle bump & glow pulse on hero card
+      dom.valRemaining.classList.remove('is-bumping');
+      dom.summaryCard.classList.remove('is-pulse-positive', 'is-pulse-negative');
+      void dom.valRemaining.offsetWidth;
+      dom.valRemaining.classList.add('is-bumping');
+      dom.summaryCard.classList.add(deltaCents > 0 ? 'is-pulse-positive' : 'is-pulse-negative');
+    }
+
+    function triggerProgressShimmer() {
+      dom.progressFill.classList.remove('is-shimmering');
+      void dom.progressFill.offsetWidth;
+      dom.progressFill.classList.add('is-shimmering');
+    }
+
+    function renderSummaryIndicators({ animate = true, deltaCents = 0 } = {}) {
+      const m = getBudgetMetrics();
+      dom.summaryCard.setAttribute('data-state', m.zone);
+      dom.budgetStatusText.textContent = m.statusLabel;
+      dom.heroBalanceLabel.textContent = m.remaining < 0
+        ? 'Dinero restante (excedido)'
+        : 'Dinero restante';
+
+      if (animate) {
+        CountAnimator.animate(dom.valBudget, m.budget, v => formatEuros(Math.round(v)), 540);
+        CountAnimator.animate(dom.valSpent, m.spent, v => formatEuros(Math.round(v)), 540);
+        CountAnimator.animate(dom.valRemaining, m.remaining, v => formatEuros(Math.round(v)), 580);
+        CountAnimator.animate(dom.valPercent, m.percent, v => formatPercent(v), 560);
+        if (deltaCents !== 0) {
+          showDeltaAnimation(deltaCents);
+          triggerProgressShimmer();
+        }
+      } else {
+        CountAnimator.setImmediate(dom.valBudget, m.budget, formatEuros);
+        CountAnimator.setImmediate(dom.valSpent, m.spent, formatEuros);
+        CountAnimator.setImmediate(dom.valRemaining, m.remaining, formatEuros);
+        CountAnimator.setImmediate(dom.valPercent, m.percent, formatPercent);
+      }
+
+      dom.progressbar.setAttribute('aria-valuenow', String(Math.round(m.percent)));
+      if (m.spent <= m.budget) {
+        const pctClamped = Math.max(0, Math.min(100, m.percent));
+        dom.progressFill.style.width = `${pctClamped}%`;
+        dom.progressOverflow.style.width = '0%';
+        dom.progressLimitNotch.style.left = '100%';
+        dom.overbudgetBanner.classList.remove('is-shown');
+      } else {
+        const budgetRatioPct = Math.max(8, Math.min(94, (m.budget / m.spent) * 100));
+        const overflowPct = 100 - budgetRatioPct;
+        dom.progressFill.style.width = '100%';
+        dom.progressOverflow.style.width = `${overflowPct}%`;
+        dom.progressLimitNotch.style.left = `${budgetRatioPct}%`;
+
+        const excess = m.spent - m.budget;
+        dom.overbudgetText.innerHTML =
+          `Has superado tu presupuesto en <strong>${formatEuros(excess)}</strong>. ` +
+          `Necesitarías reducir <strong>${formatEuros(excess)}</strong> para volver al límite.`;
+        dom.overbudgetBanner.classList.add('is-shown');
+      }
+    }
+
+    function renderOptionsMenuState() {
+      const hasUndo = state.undoStack.length > 0;
+      dom.menuUndo.disabled = !hasUndo;
+      dom.menuUndoDesc.textContent = hasUndo
+        ? state.undoStack[state.undoStack.length - 1].label
+        : 'Sin cambios recientes';
+      dom.menuClearItems.disabled = state.items.length === 0;
+    }
+
+    function createProductItemElement(item, animateEntry = false) {
+      const li = document.createElement('li');
+      li.className = 'product-item' + (animateEntry ? ' is-entering' : '');
+      li.dataset.id = item.id;
+
+      const info = document.createElement('div');
+      info.className = 'product-info';
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'product-name' + (item.isUnnamed ? ' is-unnamed' : '');
+      nameEl.textContent = item.name;
+
+      const breakdownEl = document.createElement('span');
+      breakdownEl.className = 'product-breakdown tabular';
+      breakdownEl.textContent = `${formatEuros(item.unitPriceCents)} × ${unitLabel(item.quantity)}`;
+
+      info.append(nameEl, breakdownEl);
+
+      const right = document.createElement('div');
+      right.className = 'product-right';
+
+      const totalEl = document.createElement('span');
+      totalEl.className = 'product-total tabular';
+      totalEl.textContent = formatEuros(item.totalCents);
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn-delete-item';
+      delBtn.setAttribute('aria-label', `Eliminar ${item.name}`);
+      delBtn.title = 'Eliminar producto';
+      delBtn.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h18"></path>
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+        </svg>
+      `;
+      delBtn.addEventListener('click', () => handleDeleteProduct(item.id, li));
+
+      right.append(totalEl, delBtn);
+      li.append(info, right);
+      return li;
+    }
+
+    function updateHistoryMeta(bump = false) {
+      const count = state.items.length;
+      const units = computeTotalUnits(state.items);
+      if (count === 0) {
+        dom.historyCountPill.textContent = '0 productos';
+        dom.historyEmpty.style.display = 'flex';
+      } else {
+        const prodWord = count === 1 ? 'producto' : 'productos';
+        const unitWord = units === 1 ? 'ud.' : 'uds.';
+        dom.historyCountPill.textContent = `${count} ${prodWord} · ${units} ${unitWord}`;
+        dom.historyEmpty.style.display = 'none';
+      }
+      if (bump) {
+        dom.historyCountPill.classList.remove('is-bumping');
+        void dom.historyCountPill.offsetWidth;
+        dom.historyCountPill.classList.add('is-bumping');
+      }
+    }
+
+    function renderFullHistory() {
+      dom.historyList.innerHTML = '';
+      state.items.forEach(item => {
+        dom.historyList.appendChild(createProductItemElement(item, false));
+      });
+      updateHistoryMeta(false);
+    }
+
+    function settleWelcomeGreeting() {
+      if (welcomeGreetingTimer) {
+        clearTimeout(welcomeGreetingTimer);
+        welcomeGreetingTimer = null;
+      }
+      dom.screens.welcome.classList.add('is-settled');
+      setWelcomeSpeech('¡Hola! ¿Cuánto presupuesto tenemos para la compra de este mes?');
+      if (cestita3D.mood === 'greeting') {
+        cestita3D.setMood('idle');
+      }
+    }
+
+    function renderWelcomeScreen() {
+      clearMoodTimers();
+      if (welcomeGreetingTimer) clearTimeout(welcomeGreetingTimer);
+
+      dom.screens.welcome.classList.remove('is-settled');
+      switchScreen('welcome');
+
+      dom.welcomeBudgetInput.value = '';
+      dom.welcomeChequeInput.value = '';
+      dom.welcomeBudgetError.classList.remove('is-shown');
+      dom.welcomeBudgetWrap.classList.remove('is-error');
+      dom.welcomeChequeError.classList.remove('is-shown');
+      dom.welcomeChequeWrap.classList.remove('is-error');
+      dom.welcomeTotalPreview.classList.remove('is-visible');
+      dom.welcomeStartBtn.disabled = false;
+
+      // Momentary 3D greeting spotlight with rolling 3D shopping cart!
+      dom.welcomeSpeech.textContent = '¡Hola! Soy Cestita 👋';
+      cestita3D.setProp('cart');
+      cestita3D.mountTo(dom.welcomeMascotSlot);
+      cestita3D.setMood('greeting');
+
+      const greetingDuration = prefersReducedMotion() ? 40 : 1950;
+      welcomeGreetingTimer = setTimeout(() => {
+        settleWelcomeGreeting();
+      }, greetingDuration);
+    }
+
+    function renderDashboardScreen({ animateNumbers = false } = {}) {
+      switchScreen('dashboard');
+      cestita3D.setProp('calc');
+      cestita3D.mountTo(dom.headerMascotSlot);
+      renderSummaryIndicators({ animate: animateNumbers });
+      renderFullHistory();
+      renderOptionsMenuState();
+      updateLivePreview();
+
+      const idleMsg = getIdleSpeechForZone(getBudgetMetrics());
+      setHeaderSpeech(idleMsg.text, idleMsg.tone);
+      cestita3D.setMood('idle');
+    }
+
+    function renderSummaryScreen() {
+      clearMoodTimers();
+      switchScreen('summary');
+      cestita3D.setProp('calc');
+      cestita3D.mountTo(dom.summaryMascotSlot);
+
+      const m = getBudgetMetrics();
+      const itemCount = state.items.length;
+      const unitsCount = computeTotalUnits(state.items);
+      const isOver = m.remaining < 0;
+
+      dom.summaryMascotSlot.classList.toggle('is-over', isOver);
+      dom.summaryHeroBox.classList.toggle('is-over', isOver);
+
+      if (isOver) {
+        cestita3D.setMood('surprised');
+        dom.summaryTitle.textContent = 'Compra finalizada';
+        dom.summarySubtitle.textContent =
+          'Nos hemos pasado un poquito del límite esta vez, ¡pero el próximo mes lo afinamos juntos!';
+        dom.summaryHeroLabel.textContent = 'Cantidad excedida';
+        dom.summaryHeroValue.textContent = formatEuros(Math.abs(m.remaining));
+      } else {
+        cestita3D.setMood('celebrating');
+        dom.summaryTitle.textContent = '¡Objetivo cumplido!';
+        dom.summarySubtitle.textContent =
+          '¡Has conseguido mantenerte dentro del presupuesto mensual!';
+        dom.summaryHeroLabel.textContent = 'Dinero restante';
+        dom.summaryHeroValue.textContent = formatEuros(m.remaining);
+        ParticleFX.confettiShower();
+      }
+
+      dom.summaryBudget.textContent = formatEuros(m.budget);
+      dom.summarySpent.textContent = formatEuros(m.spent);
+      dom.summaryItemsCount.textContent = String(itemCount);
+      dom.summaryUnitsCount.textContent = String(unitsCount);
+      dom.summaryPercent.textContent = formatPercent(m.percent);
+    }
+
+    /* ==========================================================================
+       9. WELCOME FLOW (PRESUPUESTO + OPTIONAL CHEQUE AHORRO UNIFIED)
+       ========================================================================== */
+    let welcomeConfirmLock = false;
+
+    // Clicking Cestita during greeting replays a cute happy spin or settles immediately
+    dom.welcomeMascotSlot.addEventListener('click', () => {
+      if (!dom.screens.welcome.classList.contains('is-settled')) {
+        settleWelcomeGreeting();
+      } else {
+        cestita3D.setMood('happy');
+        cestita3D.triggerPlayfulSpin();
+        ParticleFX.burstFromElement(dom.welcomeMascotSlot, { count: 10 });
+        setTimeout(() => {
+          if (currentScreenKey === 'welcome' && !welcomeConfirmLock) cestita3D.setMood('idle');
+        }, 1250);
+      }
+    });
+
+    function updateWelcomeUnifiedPreview() {
+      const budgetRes = parseEurosToCents(dom.welcomeBudgetInput.value, { maxCents: MAX_BUDGET_CENTS });
+      const chequeRes = parseEurosToCents(dom.welcomeChequeInput.value, { maxCents: MAX_BUDGET_CENTS, allowZeroOrEmpty: true });
+
+      const budgetEmpty = !dom.welcomeBudgetInput.value.trim();
+      const chequeEmpty = !dom.welcomeChequeInput.value.trim();
+
+      if (budgetEmpty && chequeEmpty) {
+        dom.welcomeTotalPreview.classList.remove('is-visible');
+        setWelcomeSpeech('¡Hola! ¿Cuánto presupuesto tenemos para la compra de este mes?');
+        if (cestita3D.mood !== 'greeting') cestita3D.setMood('idle');
+        return;
+      }
+
+      if (cestita3D.mood !== 'greeting') cestita3D.setMood('thinking');
+
+      if (budgetRes.valid && chequeRes.valid && chequeRes.cents > 0) {
+        const combined = budgetRes.cents + chequeRes.cents;
+        dom.welcomeTotalValue.textContent = formatEuros(combined);
+        dom.welcomeTotalPreview.classList.add('is-visible');
+        setWelcomeSpeech(`¡Genial! Con el Cheque Ahorro sumamos ${formatEuros(combined)} en total.`);
+      } else {
+        dom.welcomeTotalPreview.classList.remove('is-visible');
+        if (budgetRes.valid) {
+          setWelcomeSpeech(`¿Empezamos con ${formatEuros(budgetRes.cents)} para este mes?`);
+        }
+      }
+    }
+
+    [dom.welcomeBudgetInput, dom.welcomeChequeInput].forEach(inp => {
+      inp.addEventListener('focus', () => {
+        if (!welcomeConfirmLock) {
+          if (!dom.screens.welcome.classList.contains('is-settled')) settleWelcomeGreeting();
+          cestita3D.setMood('thinking');
+        }
+      });
+      inp.addEventListener('blur', () => {
+        setTimeout(() => {
+          if (
+            currentScreenKey === 'welcome' &&
+            !welcomeConfirmLock &&
+            !dom.welcomeBudgetInput.value.trim() &&
+            !dom.welcomeChequeInput.value.trim() &&
+            ![dom.welcomeBudgetInput, dom.welcomeChequeInput].includes(document.activeElement)
+          ) {
+            cestita3D.setMood('idle');
+          }
+        }, 120);
+      });
+    });
+
+    dom.welcomeBudgetInput.addEventListener('input', () => {
+      dom.welcomeBudgetError.classList.remove('is-shown');
+      dom.welcomeBudgetWrap.classList.remove('is-error');
+      updateWelcomeUnifiedPreview();
+    });
+
+    dom.welcomeChequeInput.addEventListener('input', () => {
+      dom.welcomeChequeError.classList.remove('is-shown');
+      dom.welcomeChequeWrap.classList.remove('is-error');
+      updateWelcomeUnifiedPreview();
+    });
+
+    dom.welcomeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (welcomeConfirmLock) return;
+
+      dom.welcomeBudgetError.classList.remove('is-shown');
+      dom.welcomeBudgetWrap.classList.remove('is-error');
+      dom.welcomeChequeError.classList.remove('is-shown');
+      dom.welcomeChequeWrap.classList.remove('is-error');
+
+      const budgetRes = parseEurosToCents(dom.welcomeBudgetInput.value, { maxCents: MAX_BUDGET_CENTS });
+      if (!budgetRes.valid) {
+        dom.welcomeBudgetError.textContent = budgetRes.error;
+        dom.welcomeBudgetError.classList.add('is-shown');
+        dom.welcomeBudgetWrap.classList.add('is-error');
+        dom.welcomeBudgetInput.focus();
+        return;
+      }
+
+      const chequeRes = parseEurosToCents(dom.welcomeChequeInput.value, {
+        maxCents: MAX_BUDGET_CENTS,
+        allowZeroOrEmpty: true
+      });
+      if (!chequeRes.valid) {
+        dom.welcomeChequeError.textContent = chequeRes.error;
+        dom.welcomeChequeError.classList.add('is-shown');
+        dom.welcomeChequeWrap.classList.add('is-error');
+        dom.welcomeChequeInput.focus();
+        return;
+      }
+
+      const combinedBudgetCents = budgetRes.cents + chequeRes.cents;
+      if (combinedBudgetCents > MAX_BUDGET_CENTS) {
+        dom.welcomeChequeError.textContent = `La suma supera el máximo permitido (${formatEuros(MAX_BUDGET_CENTS)}).`;
+        dom.welcomeChequeError.classList.add('is-shown');
+        dom.welcomeChequeWrap.classList.add('is-error');
+        return;
+      }
+
+      welcomeConfirmLock = true;
+      dom.welcomeStartBtn.disabled = true;
+
+      cestita3D.setMood('celebrating');
+      ParticleFX.burstFromElement(dom.welcomeStartBtn, { count: 18 });
+      setWelcomeSpeech(`¡Estupendo! ${formatEuros(combinedBudgetCents)} listos. ¡A comprar!`);
+
+      // Unified budget stored as a single total — Cheque Ahorro never split in shopping view
+      state = {
+        version: 2,
+        status: 'active',
+        budgetCents: combinedBudgetCents,
+        items: [],
+        totalSpentCents: 0,
+        undoStack: [],
+        updatedAt: new Date().toISOString()
+      };
+      persistState();
+
+      const delay = prefersReducedMotion() ? 60 : 880;
+      setTimeout(() => {
+        welcomeConfirmLock = false;
+        renderDashboardScreen({ animateNumbers: false });
+        cestita3D.setMood('happy');
+        setHeaderSpeech('¡Compra iniciada! Añade tu primer producto.', 'positive');
+        moodTimers.push(setTimeout(() => cestita3D.setMood('idle'), 1750));
+      }, delay);
+    });
+
+    /* ==========================================================================
+       10. PRODUCT CALCULATOR & ANTI-DOUBLE-CLICK REGISTRATION
+       ========================================================================== */
+    let isSubmittingProduct = false;
+    let lastProductAddedAt = 0;
+    let thinkingRevertTimer = null;
+    let lastPreviewTotalText = '';
+
+    function clearProductErrors() {
+      dom.prodFormError.classList.remove('is-shown');
+      dom.prodPriceShell.classList.remove('is-error');
+      dom.prodUnitsShell.classList.remove('is-error');
+    }
+
+    function updateLivePreview() {
+      const rawPrice = dom.prodPrice.value;
+      const rawUnits = dom.prodUnits.value;
+
+      dom.calcPreview.classList.remove('is-ready', 'is-invalid');
+
+      if (!rawPrice.trim() && !rawUnits.trim()) {
+        dom.calcPreviewFormula.textContent = 'Introduce el precio unitario para ver el cálculo';
+        dom.calcPreviewTotal.textContent = '';
+        lastPreviewTotalText = '';
+        return;
+      }
+
+      const unitsRes = parseUnits(rawUnits);
+      if (!unitsRes.valid) {
+        dom.calcPreview.classList.add('is-invalid');
+        dom.calcPreviewFormula.textContent = unitsRes.error;
+        dom.calcPreviewTotal.textContent = '';
+        lastPreviewTotalText = '';
+        return;
+      }
+
+      if (!rawPrice.trim()) {
+        dom.calcPreviewFormula.textContent = `Esperando precio unitario (${unitLabel(unitsRes.value)})`;
+        dom.calcPreviewTotal.textContent = '';
+        lastPreviewTotalText = '';
+        return;
+      }
+
+      const priceRes = parseEurosToCents(rawPrice, { maxCents: MAX_PRICE_CENTS });
+      if (!priceRes.valid) {
+        dom.calcPreview.classList.add('is-invalid');
+        dom.calcPreviewFormula.textContent = priceRes.error;
+        dom.calcPreviewTotal.textContent = '';
+        lastPreviewTotalText = '';
+        return;
+      }
+
+      const lineTotalCents = priceRes.cents * unitsRes.value;
+      const formattedTotal = formatEuros(lineTotalCents);
+      dom.calcPreview.classList.add('is-ready');
+      dom.calcPreviewFormula.textContent = `${formatEuros(priceRes.cents)} × ${unitLabel(unitsRes.value)} =`;
+      dom.calcPreviewTotal.textContent = formattedTotal;
+
+      if (formattedTotal !== lastPreviewTotalText) {
+        lastPreviewTotalText = formattedTotal;
+        dom.calcPreviewTotal.classList.remove('is-ticking');
+        void dom.calcPreviewTotal.offsetWidth;
+        dom.calcPreviewTotal.classList.add('is-ticking');
+      }
+    }
+
+    function triggerThinkingWhileTyping() {
+      if (currentScreenKey !== 'dashboard') return;
+      if (cestita3D.mood === 'idle' || cestita3D.mood === 'thinking') {
+        cestita3D.setMood('thinking');
+      }
+      if (thinkingRevertTimer) clearTimeout(thinkingRevertTimer);
+      thinkingRevertTimer = setTimeout(() => {
+        if (
+          currentScreenKey === 'dashboard' &&
+          cestita3D.mood === 'thinking' &&
+          ![dom.prodName, dom.prodPrice, dom.prodUnits].includes(document.activeElement)
+        ) {
+          cestita3D.setMood('idle');
+        }
+      }, 1600);
+    }
+
+    [dom.prodName, dom.prodPrice, dom.prodUnits].forEach(input => {
+      input.addEventListener('focus', () => {
+        if (cestita3D.mood === 'idle') cestita3D.setMood('thinking');
+      });
+      input.addEventListener('blur', () => {
+        setTimeout(() => {
+          if (
+            cestita3D.mood === 'thinking' &&
+            ![dom.prodName, dom.prodPrice, dom.prodUnits].includes(document.activeElement)
+          ) {
+            cestita3D.setMood('idle');
+          }
+        }, 150);
+      });
+    });
+
+    dom.prodPrice.addEventListener('input', () => {
+      clearProductErrors();
+      updateLivePreview();
+      triggerThinkingWhileTyping();
+    });
+
+    dom.prodUnits.addEventListener('input', () => {
+      clearProductErrors();
+      updateLivePreview();
+      triggerThinkingWhileTyping();
+    });
+
+    dom.productForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (isSubmittingProduct) return;
+      if (Date.now() - lastProductAddedAt < 650 && !dom.prodPrice.value.trim()) return;
+
+      clearProductErrors();
+
+      const priceRes = parseEurosToCents(dom.prodPrice.value, { maxCents: MAX_PRICE_CENTS });
+      const unitsRes = parseUnits(dom.prodUnits.value);
+
+      if (!priceRes.valid) {
+        dom.prodFormError.textContent = priceRes.error;
+        dom.prodFormError.classList.add('is-shown');
+        dom.prodPriceShell.classList.add('is-error');
+        dom.prodPrice.focus();
+        return;
+      }
+
+      if (!unitsRes.valid) {
+        dom.prodFormError.textContent = unitsRes.error;
+        dom.prodFormError.classList.add('is-shown');
+        dom.prodUnitsShell.classList.add('is-error');
+        dom.prodUnits.focus();
+        return;
+      }
+
+      isSubmittingProduct = true;
+      lastProductAddedAt = Date.now();
+      dom.btnAddProduct.disabled = true;
+      dom.btnAddProduct.classList.add('is-success-flash');
+      const addIconEl = document.getElementById('btn-add-icon');
+      const addLabelEl = document.getElementById('btn-add-label');
+      if (addIconEl) addIconEl.innerHTML = '<path d="M20 6 9 17l-5-5"></path>';
+      if (addLabelEl) addLabelEl.textContent = '¡Añadido!';
+
+      const rawName = dom.prodName.value.trim();
+      const isUnnamed = rawName === '';
+      const name = isUnnamed ? 'Producto sin nombre' : rawName;
+      const totalCents = priceRes.cents * unitsRes.value;
+
+      const newItem = {
+        id: `item_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        name,
+        isUnnamed,
+        unitPriceCents: priceRes.cents,
+        quantity: unitsRes.value,
+        totalCents,
+        createdAt: new Date().toISOString()
+      };
+
+      state.items.unshift(newItem);
+      pushUndo({
+        type: 'add',
+        itemId: newItem.id,
+        label: `Añadir ${newItem.name}`
+      });
+      persistState();
+
+      dom.prodName.value = '';
+      dom.prodPrice.value = '';
+      dom.prodUnits.value = '';
+      updateLivePreview();
+
+      const li = createProductItemElement(newItem, true);
+      dom.historyList.prepend(li);
+      updateHistoryMeta(true);
+
+      renderSummaryIndicators({ animate: true, deltaCents: -totalCents });
+      renderOptionsMenuState();
+      playAddItemChoreography();
+
+      const isOver = state.totalSpentCents > state.budgetCents;
+      ParticleFX.burstFromElement(dom.btnAddProduct, {
+        kind: 'dot',
+        count: 10,
+        colors: isOver ? ['#EF4444', '#FB923C'] : ['#10B981', '#34D399', '#FBBF24']
+      });
+      showToast(
+        `${newItem.name} · ${formatEuros(totalCents)} añadido`,
+        isOver ? 'danger' : 'success'
+      );
+
+      setTimeout(() => {
+        isSubmittingProduct = false;
+        dom.btnAddProduct.disabled = false;
+        dom.btnAddProduct.classList.remove('is-success-flash');
+        if (addIconEl) addIconEl.innerHTML = '<path d="M12 5v14"></path><path d="M5 12h14"></path>';
+        if (addLabelEl) addLabelEl.textContent = 'Añadir a la compra';
+      }, 420);
+    });
+
+    /* ==========================================================================
+       11. DELETE PRODUCT (COORDINATED RECOVERY)
+       ========================================================================== */
+    const deletingIds = new Set();
+
+    function handleDeleteProduct(itemId, liElement) {
+      if (deletingIds.has(itemId)) return;
+      const idx = state.items.findIndex(it => it.id === itemId);
+      if (idx === -1) return;
+
+      deletingIds.add(itemId);
+      const removed = state.items[idx];
+      const wasOverBudget = state.totalSpentCents > state.budgetCents;
+
+      state.items.splice(idx, 1);
+      pushUndo({
+        type: 'delete',
+        item: removed,
+        index: idx,
+        label: `Eliminar ${removed.name}`
+      });
+      persistState();
+
+      if (liElement && !prefersReducedMotion()) {
+        liElement.classList.add('is-removing');
+        setTimeout(() => {
+          liElement.remove();
+          deletingIds.delete(itemId);
+        }, 360);
+      } else {
+        if (liElement) liElement.remove();
+        deletingIds.delete(itemId);
+      }
+
+      updateHistoryMeta(true);
+      renderSummaryIndicators({ animate: true, deltaCents: removed.totalCents });
+      renderOptionsMenuState();
+      playRecoverMoneyChoreography(removed.totalCents, wasOverBudget);
+      showToast(`Eliminado · +${formatEuros(removed.totalCents)} recuperados`, 'success');
+    }
+
+    /* ==========================================================================
+       12. OPTIONS MENU & MANAGEMENT ACTIONS
+       ========================================================================== */
+    let isMenuOpen = false;
+
+    function setMenuOpen(open) {
+      isMenuOpen = open;
+      dom.optionsMenu.classList.toggle('is-open', open);
+      dom.optionsTrigger.setAttribute('aria-expanded', String(open));
+    }
+
+    dom.optionsTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(!isMenuOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (isMenuOpen && !dom.optionsMenu.contains(e.target) && e.target !== dom.optionsTrigger) {
+        setMenuOpen(false);
+      }
+    });
+
+    // Tapping 3D Cestita in header gives a cute joyful spin & reaction
+    dom.headerMascotSlot.addEventListener('click', () => {
+      const m = getBudgetMetrics();
+      const idle = getIdleSpeechForZone(m);
+      setHeaderSpeech(idle.text, idle.tone);
+      cestita3D.setMood(m.zone === 'red' ? 'surprised' : 'happy');
+      if (m.zone !== 'red') cestita3D.triggerPlayfulSpin();
+      clearMoodTimers();
+      moodTimers.push(setTimeout(() => cestita3D.setMood('idle'), 1450));
+    });
+
+    // Confirmation Dialog Helper
+    let activeConfirmCallback = null;
+
+    function openConfirmModal({ title, body, confirmText = 'Confirmar', danger = false, onConfirm }) {
+      dom.modalConfirmTitle.textContent = title;
+      dom.modalConfirmBody.textContent = body;
+      dom.modalConfirmOk.textContent = confirmText;
+      dom.modalConfirmOk.classList.toggle('is-danger', danger);
+      activeConfirmCallback = onConfirm;
+      dom.modalConfirm.classList.add('is-open');
+      dom.modalConfirm.setAttribute('aria-hidden', 'false');
+      dom.modalConfirmOk.focus();
+    }
+
+    function closeConfirmModal() {
+      dom.modalConfirm.classList.remove('is-open');
+      dom.modalConfirm.setAttribute('aria-hidden', 'true');
+      activeConfirmCallback = null;
+    }
+
+    dom.modalConfirmCancel.addEventListener('click', closeConfirmModal);
+    dom.modalConfirm.addEventListener('click', (e) => {
+      if (e.target === dom.modalConfirm) closeConfirmModal();
+    });
+    dom.modalConfirmOk.addEventListener('click', () => {
+      const fn = activeConfirmCallback;
+      closeConfirmModal();
+      if (typeof fn === 'function') fn();
+    });
+
+    // Edit Budget Modal
+    function openEditBudgetModal() {
+      dom.editBudgetInput.value = formatEurosForInput(state.budgetCents);
+      dom.editBudgetError.classList.remove('is-shown');
+      dom.editBudgetWrap.classList.remove('is-error');
+      dom.modalEditBudget.classList.add('is-open');
+      dom.modalEditBudget.setAttribute('aria-hidden', 'false');
+      setTimeout(() => {
+        dom.editBudgetInput.focus();
+        dom.editBudgetInput.select();
+      }, 60);
+    }
+
+    function closeEditBudgetModal() {
+      dom.modalEditBudget.classList.remove('is-open');
+      dom.modalEditBudget.setAttribute('aria-hidden', 'true');
+    }
+
+    dom.editBudgetCancel.addEventListener('click', closeEditBudgetModal);
+    dom.modalEditBudget.addEventListener('click', (e) => {
+      if (e.target === dom.modalEditBudget) closeEditBudgetModal();
+    });
+
+    dom.editBudgetInput.addEventListener('input', () => {
+      dom.editBudgetError.classList.remove('is-shown');
+      dom.editBudgetWrap.classList.remove('is-error');
+    });
+
+    dom.editBudgetForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const parsed = parseEurosToCents(dom.editBudgetInput.value, { maxCents: MAX_BUDGET_CENTS });
+      if (!parsed.valid) {
+        dom.editBudgetError.textContent = parsed.error;
+        dom.editBudgetError.classList.add('is-shown');
+        dom.editBudgetWrap.classList.add('is-error');
+        dom.editBudgetInput.focus();
+        return;
+      }
+
+      const prevBudget = state.budgetCents;
+      if (parsed.cents !== prevBudget) {
+        const delta = parsed.cents - prevBudget;
+        pushUndo({
+          type: 'budget',
+          previousBudgetCents: prevBudget,
+          label: `Presupuesto a ${formatEuros(parsed.cents)}`
+        });
+        state.budgetCents = parsed.cents;
+        persistState();
+
+        renderSummaryIndicators({ animate: true, deltaCents: delta });
+        renderOptionsMenuState();
+        clearMoodTimers();
+        const m = getBudgetMetrics();
+        cestita3D.setMood(m.zone === 'red' ? 'surprised' : 'happy');
+        setHeaderSpeech(`Presupuesto actualizado a ${formatEuros(parsed.cents)}.`, m.zone === 'red' ? 'danger' : 'positive');
+        moodTimers.push(setTimeout(() => cestita3D.setMood('idle'), 1900));
+        showToast(`Presupuesto cambiado a ${formatEuros(parsed.cents)}`, 'success');
+      }
+      closeEditBudgetModal();
+    });
+
+    dom.menuEditBudget.addEventListener('click', () => {
+      setMenuOpen(false);
+      openEditBudgetModal();
+    });
+
+    dom.menuUndo.addEventListener('click', () => {
+      setMenuOpen(false);
+      if (state.undoStack.length === 0) return;
+
+      const action = state.undoStack.pop();
+      const wasOverBudget = state.totalSpentCents > state.budgetCents;
+
+      if (action.type === 'add') {
+        const idx = state.items.findIndex(it => it.id === action.itemId);
+        if (idx !== -1) {
+          const removed = state.items.splice(idx, 1)[0];
+          persistState();
+          const li = dom.historyList.querySelector(`[data-id="${CSS.escape(action.itemId)}"]`);
+          if (li && !prefersReducedMotion()) {
+            li.classList.add('is-removing');
+            setTimeout(() => li.remove(), 360);
+          } else if (li) {
+            li.remove();
+          }
+          updateHistoryMeta(true);
+          renderSummaryIndicators({ animate: true, deltaCents: removed.totalCents });
+          renderOptionsMenuState();
+          playRecoverMoneyChoreography(removed.totalCents, wasOverBudget);
+          showToast(`Deshecho: ${removed.name} eliminado`, 'success');
+          return;
+        }
+      } else if (action.type === 'delete') {
+        const insertIdx = Math.min(action.index, state.items.length);
+        state.items.splice(insertIdx, 0, action.item);
+        persistState();
+        const li = createProductItemElement(action.item, true);
+        const refNode = dom.historyList.children[insertIdx] || null;
+        dom.historyList.insertBefore(li, refNode);
+        updateHistoryMeta(true);
+        renderSummaryIndicators({ animate: true, deltaCents: -action.item.totalCents });
+        renderOptionsMenuState();
+        playAddItemChoreography();
+        showToast(`Deshecho: ${action.item.name} restaurado`, 'success');
+        return;
+      } else if (action.type === 'budget') {
+        const delta = action.previousBudgetCents - state.budgetCents;
+        state.budgetCents = action.previousBudgetCents;
+        persistState();
+        renderSummaryIndicators({ animate: true, deltaCents: delta });
+        renderOptionsMenuState();
+        setHeaderSpeech(`Presupuesto restaurado a ${formatEuros(state.budgetCents)}.`, 'positive');
+        showToast('Cambio de presupuesto deshecho', 'success');
+        return;
+      } else if (action.type === 'clear') {
+        state.items = action.items;
+        persistState();
+        renderFullHistory();
+        renderSummaryIndicators({ animate: true, deltaCents: -state.totalSpentCents });
+        renderOptionsMenuState();
+        playAddItemChoreography();
+        showToast('Lista de productos restaurada', 'success');
+        return;
+      }
+
+      persistState();
+      renderOptionsMenuState();
+    });
+
+    dom.menuFinishShop.addEventListener('click', () => {
+      setMenuOpen(false);
+      openConfirmModal({
+        title: '¿Finalizar la compra mensual?',
+        body: 'Verás el resumen completo con tus totales y podrás iniciar una nueva compra cuando quieras.',
+        confirmText: 'Finalizar compra',
+        danger: false,
+        onConfirm: () => {
+          state.status = 'completed';
+          persistState();
+          renderSummaryScreen();
+        }
+      });
+    });
+
+    dom.menuClearItems.addEventListener('click', () => {
+      setMenuOpen(false);
+      if (state.items.length === 0) return;
+
+      openConfirmModal({
+        title: '¿Vaciar toda la lista?',
+        body: `Se eliminarán los ${state.items.length} productos registrados y se restaurará todo tu presupuesto (${formatEuros(state.budgetCents)}).`,
+        confirmText: 'Vaciar lista',
+        danger: true,
+        onConfirm: () => {
+          const refunded = state.totalSpentCents;
+          const wasOver = state.totalSpentCents > state.budgetCents;
+          pushUndo({
+            type: 'clear',
+            items: [...state.items],
+            label: `Vaciar ${state.items.length} productos`
+          });
+          state.items = [];
+          persistState();
+          renderFullHistory();
+          renderSummaryIndicators({ animate: true, deltaCents: refunded });
+          renderOptionsMenuState();
+          playRecoverMoneyChoreography(refunded, wasOver);
+          showToast('Lista vaciada · presupuesto recuperado', 'success');
+        }
+      });
+    });
+
+    dom.menuNewShop.addEventListener('click', () => {
+      setMenuOpen(false);
+      openConfirmModal({
+        title: '¿Comenzar una nueva compra mensual?',
+        body: 'Se reiniciará el presupuesto y la lista actual para empezar un nuevo mes desde cero.',
+        confirmText: 'Empezar de nuevo',
+        danger: true,
+        onConfirm: () => {
+          state = createDefaultState();
+          persistState();
+          renderWelcomeScreen();
+        }
+      });
+    });
+
+    dom.btnSummaryNewShop.addEventListener('click', () => {
+      openConfirmModal({
+        title: '¿Comenzar una nueva compra mensual?',
+        body: 'Empezarás una nueva sesión limpia para definir tu nuevo presupuesto del mes.',
+        confirmText: 'Nueva compra',
+        danger: false,
+        onConfirm: () => {
+          state = createDefaultState();
+          persistState();
+          renderWelcomeScreen();
+        }
+      });
+    });
+
+    dom.btnSummaryReopen.addEventListener('click', () => {
+      state.status = 'active';
+      persistState();
+      renderDashboardScreen({ animateNumbers: false });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (dom.modalConfirm.classList.contains('is-open')) closeConfirmModal();
+        if (dom.modalEditBudget.classList.contains('is-open')) closeEditBudgetModal();
+        if (isMenuOpen) setMenuOpen(false);
+      }
+    });
+
+    /* ==========================================================================
+       13. BOOTSTRAP (START 3D ENGINE + AUTO-RECOVER ACTIVE/COMPLETED SESSION)
+       ========================================================================== */
+    function init() {
+      let initialHost = dom.welcomeMascotSlot;
+      if (state.status === 'active' && state.budgetCents > 0) {
+        initialHost = dom.headerMascotSlot;
+        renderDashboardScreen({ animateNumbers: false });
+      } else if (state.status === 'completed' && state.budgetCents > 0) {
+        initialHost = dom.summaryMascotSlot;
+        renderSummaryScreen();
+      } else {
+        initialHost = dom.welcomeMascotSlot;
+        renderWelcomeScreen();
+      }
+      cestita3D.init(initialHost);
+    }
+
+    init();
+  </script>
+</body>
+</html>
